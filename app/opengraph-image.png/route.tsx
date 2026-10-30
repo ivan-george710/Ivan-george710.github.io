@@ -1,0 +1,4 @@
+import { ImageResponse } from 'next/og';
+export const dynamic = 'force-static';
+const size = { width: 1200, height: 630 };
+export function GET() { return new ImageResponse(<div style={{ height: '100%', width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: 'radial-gradient(ellipse at 90% 100%, #b80700, #250100 45%, #050505 75%)', padding: '65px', color: '#f7f5f5', fontFamily: 'sans-serif' }}><div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 18, letterSpacing: 4 }}><span>FOUNDER / ENGINEER / BUILDER</span><span>IVAN GEORGE.</span></div><div style={{ display: 'flex', flexDirection: 'column', fontSize: 122, fontWeight: 800, lineHeight: .93, letterSpacing: -7 }}><span>I BUILD WHAT</span><span>I BELIEVE</span><span>SHOULD EXIST.</span></div><div style={{ display: 'flex', fontSize: 22 }}>Software, startups, and communities — built from the ground up.</div></div>, size); }

@@ -1,0 +1,215 @@
+/* Contact-card-only styles. The approved portfolio remains unchanged behind it. */
+.contact-card-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(18px, 4vh, 38px);
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+.contact-card-dialog[open] { display: flex; flex-direction: column; align-items: center; }
+.contact-card-dialog::backdrop { background: transparent; }
+.contact-card-dimmer {
+  position: fixed;
+  inset: 0;
+  background: #090505b8;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  touch-action: none;
+}
+.contact-card-glow {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(105vw, 800px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, #e106005c 0%, #a8000040 30%, #65050020 48%, transparent 70%);
+  pointer-events: none;
+}
+.business-card-shell {
+  position: relative;
+  width: min(100%, 540px);
+  margin-block: auto;
+  flex-shrink: 0;
+  perspective: 1100px;
+}
+.business-card-glass {
+  --contact-light-x: 20%;
+  --contact-light-y: 0%;
+  position: relative;
+  overflow: hidden;
+  padding: 24px 36px 22px;
+  border: 1px solid #fff6f54f;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 0% 0%, #e106002e, transparent 62%),
+    radial-gradient(ellipse at 100% 100%, #a800004d, transparent 66%),
+    linear-gradient(140deg, #2a100bd4, #090505e8 55%, #210705d9);
+  -webkit-backdrop-filter: blur(28px) saturate(1.12);
+  backdrop-filter: blur(28px) saturate(1.12);
+  box-shadow: 0 30px 100px #0009, 0 0 65px #e1060026, inset 0 1px 0 #fff6f55c, inset 0 -1px 0 #ff2d162e;
+  transform-style: preserve-3d;
+}
+.business-card-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--contact-light-x) var(--contact-light-y), #fff6f50d, #ff2d1608 45%, transparent 70%);
+  pointer-events: none;
+}
+.contact-card-reflection {
+  position: absolute;
+  top: -10%; bottom: -10%; left: -35%;
+  width: 58%;
+  z-index: 3;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, #fff6f519 46%, #fff6f526 50%, transparent 58%);
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-card-top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.contact-card-top > .eyebrow { font-size: 8px; letter-spacing: .16em; color: #d1b3aa; }
+.contact-card-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin-right: -10px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #ead3cd;
+  transition: color .25s, border-color .25s, background .25s, transform .3s;
+}
+.contact-card-close:hover { color: white; background: #a8000033; border-color: #ff2d164d; transform: rotate(90deg); }
+.contact-card-identity { position: relative; margin: 22px 0 26px; }
+.contact-card-identity h2 { font-size: clamp(34px, 5vw, 46px); font-weight: 550; letter-spacing: -.055em; line-height: 1.1; text-transform: uppercase; }
+.contact-card-identity p { margin-top: 12px; color: #e4c7bf; font-size: 12px; line-height: 1.5; letter-spacing: .01em; }
+.contact-card-rows { position: relative; border-top: 1px solid #ffb3a133; }
+.contact-card-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #fff6f51f;
+  isolation: isolate;
+}
+.contact-card-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 -12px;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #e1060026, transparent 80%);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+  z-index: -1;
+}
+.contact-card-row::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, #ff2d16, #ff9c8180 45%, transparent);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.contact-card-row:hover::before, .contact-card-row:focus-within::before,
+.contact-card-row:hover::after, .contact-card-row:focus-within::after { opacity: 1; }
+.contact-card-link {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 17px;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 70px;
+  padding-block: 15px;
+  flex: 1;
+}
+.contact-card-link > svg:first-child { color: #ff9b84; }
+.contact-card-link > svg:last-child { color: #caa195; transition: transform .3s, color .3s; }
+.contact-card-link:hover > svg:last-child { transform: translate(3px, -3px); color: white; }
+.contact-card-row-text { min-width: 0; display: flex; flex-direction: column; gap: 6px; transition: transform .3s; }
+.contact-card-row-text > .eyebrow { color: #c49a8e; font-size: 8px; letter-spacing: .13em; }
+.contact-card-row-text > span:last-child { color: var(--white); font-size: 15px; line-height: 1.4; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.contact-card-link:hover .contact-card-row-text { transform: translateX(3px); }
+.contact-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 48px;
+  height: 48px;
+  margin-left: 10px;
+  flex-shrink: 0;
+  color: #dfb9ad;
+  border: 1px solid #ffb3a124;
+  border-radius: 8px;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.contact-card-copy span { font-size: 8px; }
+.contact-card-copy:hover { color: white; background: #a8000033; border-color: #ff9b8466; }
+.contact-card-bottom { position: relative; padding-top: 27px; }
+.contact-card-dialog .contact-card-save {
+  display: flex;
+  width: 100%;
+  min-height: 55px;
+  justify-content: space-between;
+  padding: 18px 21px;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: .08em;
+  border-radius: 8px;
+  background: linear-gradient(115deg, #a80000, var(--crimson) 55%, #ff2d16);
+  border-color: #ff9b8470;
+  box-shadow: 0 6px 35px #e1060038, inset 0 1px 0 #fff6f533;
+  transition: box-shadow .3s, border-color .3s, scale .15s;
+}
+.contact-card-save::before { background: linear-gradient(115deg, #e10600, #ff2d16 65%, #ff1a0a); }
+.contact-card-dialog .contact-card-save:hover { border-color: #ffd1bdb3; box-shadow: 0 10px 40px #e106004d, inset 0 1px 0 #fff6f54d; }
+.contact-card-dialog .contact-card-save:hover svg { transform: translateY(3px); }
+.contact-card-save:active { scale: .985; }
+.contact-card-bottom > p { text-align: center; margin-top: 19px; font-size: 12px; color: #dec3b9; letter-spacing: -.01em; }
+.contact-card-notice { position: relative; min-height: 16px; margin-top: 10px; color: #f0baaa; font-size: 10px; line-height: 1.5; text-align: center; }
+
+@media (max-width: 600px) {
+  .contact-card-dialog { padding: 16px; }
+  .business-card-glass { padding: 17px 24px 16px; border-radius: 22px; }
+  .contact-card-top > .eyebrow { font-size: 7px; letter-spacing: .1em; }
+  .contact-card-identity { margin-top: 19px; margin-bottom: 23px; }
+  .contact-card-identity h2 { font-size: clamp(32px, 9vw, 42px); }
+  .contact-card-identity p { font-size: 11px; margin-top: 10px; }
+  .contact-card-link { min-height: 65px; gap: 12px; padding-block: 13px; }
+  .contact-card-row-text > span:last-child { font-size: 14px; }
+  .contact-card-copy { margin-left: 5px; width: 44px; }
+  .contact-card-bottom { padding-top: 24px; }
+  .contact-card-bottom > p { margin-top: 17px; font-size: 11px; }
+  .contact-card-notice { font-size: 9px; }
+}
+@media (max-width: 360px) {
+  .business-card-glass { padding-inline: 20px; }
+  .contact-card-link { gap: 9px; }
+  .contact-card-row-text > span:last-child { font-size: 13px; }
+  .contact-card-link > svg:last-child { width: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .business-card-shell, .business-card-glass, .contact-card-dimmer, .contact-card-glow,
+  .contact-card-dialog [data-card-reveal] { transform: none !important; opacity: 1 !important; clip-path: none !important; }
+  .contact-card-glow { transform: translate(-50%, -50%) !important; }
+  .contact-card-reflection { display: none; }
+  .contact-card-close:hover, .contact-card-link:hover .contact-card-row-text,
+  .contact-card-link:hover > svg:last-child, .contact-card-dialog .contact-card-save:hover svg { transform: none; }
+  .contact-card-save:active { scale: 1; }
+}

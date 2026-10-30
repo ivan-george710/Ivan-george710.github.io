@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+tmp/
+qa/
+reference/
+next-env.d.ts
