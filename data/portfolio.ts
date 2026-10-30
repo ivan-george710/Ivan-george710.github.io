@@ -141,7 +141,7 @@ export const allProjects: Work[] = [...projects, ...archivedProjects];
 export const experience = [
   { date: '2026 — Present', title: 'Co-Founder', org: 'ARC', type: 'Venture', text: 'Building an adaptive fitness and wellness platform with a team of four co-founders. Accepted for incubation under V-Nest at VIT Chennai.' },
   { date: '2026 · 2 months', title: 'AI Intern', org: 'GNX', type: 'Professional experience', text: 'Worked on RAG pipelines, agentic AI workflows, LLM orchestration, and AI-driven automation systems.' },
-  { date: '2026 — Present', title: 'Board Member / Co-Secretary', org: 'HackClub VIT Chennai', type: 'Community leadership', text: 'Organizational strategy, event execution, sponsorship outreach, partnership coordination, and member development. Involved with the club since 2025.' },
+  { date: '2026 — Present', title: 'Board Member', org: 'HackClub VIT Chennai', type: 'Community leadership', text: 'Organizational strategy, event execution, sponsorship outreach, partnership coordination, and member development. Involved with the club since 2025.' },
   { date: '2025 — 2026', title: 'Founder & CEO', org: 'CarbonCTRL', type: 'Venture', text: 'Led product strategy and cross-functional development, research, and outreach for an early carbon intelligence product.' },
   { date: '2024 — Present', title: 'B.Tech · Computer Science & Engineering', org: 'VIT Chennai', type: 'Education', text: 'A 9.30 CGPA alongside engineering projects, venture building, and technical community responsibilities.' },
 ];

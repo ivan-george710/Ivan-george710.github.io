@@ -3,11 +3,13 @@ import { GeistSans } from 'geist/font/sans';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { MotionSystem } from '@/components/animations/motion-system';
+import { CrimsonThread } from '@/components/animations/crimson-thread';
 import { person } from '@/data/portfolio';
 import { ContactCardProvider } from '@/components/contact/contact-card-provider';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import './contact-card.css';
+import './crimson-thread.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:3005';
 export const metadata: Metadata = {
@@ -22,5 +24,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#050505', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={GeistSans.variable}><body id="top"><MotionSystem /><ContactCardProvider><Header /><main id="main" tabIndex={-1}>{children}</main><Footer /></ContactCardProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.name, description: 'Founder, software engineer, and Computer Science undergraduate at VIT Chennai.', email: person.email, sameAs: [person.github, person.linkedin], alumniOf: { '@type': 'EducationalOrganization', name: 'Sharjah Indian School' }, ...(process.env.NEXT_PUBLIC_SITE_URL ? { url: process.env.NEXT_PUBLIC_SITE_URL } : {}) }).replace(/</g, '\\u003c') }} /></body></html>;
+  return <html lang="en" className={GeistSans.variable}><body id="top"><MotionSystem /><CrimsonThread /><ContactCardProvider><Header /><main id="main" tabIndex={-1}>{children}</main><Footer /></ContactCardProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.name, description: 'Founder, software engineer, and Computer Science undergraduate at VIT Chennai.', email: person.email, sameAs: [person.github, person.linkedin], alumniOf: { '@type': 'EducationalOrganization', name: 'Sharjah Indian School' }, ...(process.env.NEXT_PUBLIC_SITE_URL ? { url: process.env.NEXT_PUBLIC_SITE_URL } : {}) }).replace(/</g, '\\u003c') }} /></body></html>;
 }
