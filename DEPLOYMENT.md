@@ -20,6 +20,12 @@ The workflow sets `NEXT_PUBLIC_SITE_URL=https://ivan-george710.github.io`, produ
 
 GitHub Settings > Pages must use **GitHub Actions** as its source. Future pushes to `main` automatically redeploy; a failed build does not replace the current site. Revert a source commit on `main` to rebuild a previous version.
 
+### Pages setup failure
+
+If `Configure Pages` reports `Get Pages site failed` / `Not Found`, check repository Settings > Pages > Build and deployment > Source and select **GitHub Actions**. A repository with Pages disabled returns HTTP 404 even when workflow permissions are correct. The workflow validates the build and export before checking hosting configuration.
+
+During the November 1, 2026 repair, runs `41048681993` and `41288677644` failed at this step before `npm ci`; the repository reported `has_pages: false`. Pages was enabled through the repository administrator's API access with `build_type: workflow`. This is a one-time repository setting, separate from the committed workflow. Automatic Pages enablement is deliberately not requested by the workflow: `configure-pages` requires a separate administrator token for that operation; routine deployment uses only `GITHUB_TOKEN`.
+
 ## Local reproduction
 
 ```powershell

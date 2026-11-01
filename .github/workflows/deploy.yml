@@ -28,8 +28,6 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -37,6 +35,10 @@ jobs:
       - run: npm run build
       - name: Verify exported pages and assets
         run: node scripts/verify-export.mjs
+      # Enable Settings > Pages > GitHub Actions before running this workflow.
+      # Check hosting only after validating the build so setup errors do not hide CI failures.
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
