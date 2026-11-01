@@ -1,0 +1,93 @@
+/* The head bootstrap selects this scene before paint; an entered tab never shows it. */
+.entrance { display: none; position: fixed; inset: 0; z-index: 200; isolation: isolate; overflow: hidden; background: #060505; color: #fff9f5; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+html[data-entrance="pending"] .entrance, html[data-entrance="revealing"] .entrance { display: block; }
+html[data-entrance="pending"] { overflow: hidden; }
+html[data-entrance="pending"] #portfolio-shell { visibility: hidden; pointer-events: none; }
+html[data-entrance="pending"] #portfolio-shell * { animation-play-state: paused !important; }
+.entrance[data-ready="false"] :is(.entrance-name, .entrance-role, .entrance-tagline, .entrance-figure) { opacity: 0; }
+.entrance[data-ready="false"] .entrance-button { opacity: .4; }
+.entrance-atmosphere { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 76% 42%, #a9080047, transparent 55%), radial-gradient(ellipse at 12% 85%, #65050055, transparent 65%); }
+.entrance-atmosphere span { position: absolute; inset: 8% -15% -20% 45%; background: radial-gradient(ellipse, #c60d0038, transparent 62%); animation: entrance-breathe 12s ease-in-out infinite alternate; }
+.entrance-atmosphere span + span { inset: 60% 25% -35% -20%; background: radial-gradient(ellipse, #a4070033, transparent 65%); animation-delay: -6s; }
+.entrance-figure { position: absolute; z-index: 1; top: 0; right: -1%; width: 58%; height: 100%; overflow: hidden; mask-image: linear-gradient(180deg, transparent, #000 12%, #000 72%, transparent 100%); }
+.entrance-photo-surface { position: absolute; inset: 0; }
+.entrance-photographs, .entrance-photo-shot { position: absolute; inset: 0; overflow: hidden; }
+.entrance-photo-shot { opacity: 0; }
+.entrance-sequence-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: var(--shot-fit, cover); object-position: var(--shot-focus, center); filter: brightness(.9); }
+/* Move the speaker out of the frame's shadowed left edge in the original wide event photograph. */
+.entrance-photo-shot[data-photograph="hackclub"] .entrance-sequence-image { width: 160%; height: 140%; left: 33%; top: -45%; }
+.entrance-figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #060505 0%, #060505c9 8%, transparent 40%, transparent 80%, #060505 100%); pointer-events: none; }
+.entrance-light { position: absolute; z-index: 2; inset: -30% auto -30% 40%; width: 13%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, #ed190015 38%, #fb220038 52%, transparent); opacity: 0; pointer-events: none; }
+.entrance-current-wrap { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.entrance-current { width: 100%; height: 100%; overflow: visible; }
+.entrance-current path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.entrance-current-ambient { stroke-width: 16; opacity: .07; filter: blur(4px); }
+.entrance-current-edge { stroke-width: 4; opacity: .17; }
+.entrance-current-filament { stroke-width: 1.45; opacity: .9; }
+.entrance-current-pulse-halo { stroke-width: 6; opacity: .2; }
+.entrance-current-pulse-core { stroke-width: 1.8; opacity: .95; }
+.entrance-grain { position: absolute; inset: 0; z-index: 3; opacity: .025; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
+.entrance-content { position: absolute; z-index: 4; left: 9%; top: 50%; width: 62%; transform: translateY(-47%); text-align: left; }
+.entrance-name { display: flex; flex-direction: column; align-items: flex-start; gap: 0; font-size: clamp(80px, 8.6vw, 158px); font-weight: 750; font-kerning: normal; letter-spacing: -.065em; line-height: .88; margin: 0; transform-origin: left center; }
+.entrance-word { display: inline-flex; overflow: hidden; padding: .04em .04em .1em .015em; }
+.entrance-word + .entrance-word { margin-top: -.045em; }
+.entrance-letter { display: inline-block; }
+.entrance-role { margin: 28px 0 0 3px; font-size: clamp(9px, .68vw, 11px); font-weight: 450; letter-spacing: .28em; color: #ead8d0; }
+.entrance-invitation { display: flex; align-items: center; gap: clamp(28px, 3vw, 54px); margin: 42px 0 0 3px; }
+.entrance-tagline { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: clamp(14px, 1vw, 17px); font-weight: 400; line-height: 1.65; color: #c3b0a8; margin: 0; }
+.entrance-button { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 24px; min-height: 54px; padding: 0 25px; overflow: hidden; isolation: isolate; border: 1px solid #e653356b; border-radius: 3px 22px 3px 3px; background: linear-gradient(120deg, #2d0a0780, #100706bb); color: #fff9f5; font-size: 9px; font-weight: 500; letter-spacing: .16em; cursor: pointer; box-shadow: 0 10px 35px #a1080019; transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px)); transition: transform .3s, border-color .4s, box-shadow .4s; }
+.entrance-button::before { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: linear-gradient(110deg, #850700, #d11100); transform: translateX(-103%); transition: transform .6s cubic-bezier(.22,.75,.25,1); }
+.entrance-button:hover::before, .entrance-button:focus-visible::before { transform: translateX(0); }
+.entrance-button:hover { border-color: #f55b3ea8; box-shadow: 0 4px 32px #ba080033; }
+.entrance-button:focus-visible { outline: 2px solid #fff9f5; outline-offset: 5px; }
+.entrance-button > span, .entrance-arrow { transition: transform .4s; }
+.entrance-button:hover > span { transform: translateX(2px); }
+.entrance-arrow { width: 16px; height: 16px; flex: none; }
+.entrance-button:hover .entrance-arrow { transform: translate(2px, -2px); }
+.entrance-edge { position: absolute; z-index: 4; top: 38px; left: 5%; right: 5%; display: flex; justify-content: space-between; font-size: 7px; letter-spacing: .2em; color: #b69b8f; }
+.entrance-field { position: absolute; z-index: 5; inset: 0; background: linear-gradient(110deg, #8b0500, #ee1502 62%, #ad0800); clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%); pointer-events: none; }
+@keyframes entrance-breathe { to { opacity: .55; transform: translate(2%, -1%); } }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .entrance-content { left: 7%; width: 75%; }
+  .entrance-name { font-size: clamp(72px, 10vw, 110px); }
+  .entrance-figure { width: 65%; right: -4%; }
+  .entrance-invitation { flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 30px; }
+}
+@media (max-width: 760px) {
+  .entrance-figure { width: 110%; right: -20%; top: 0; height: 67%; mask-image: linear-gradient(180deg, transparent, #000 10%, #000 60%, transparent 100%); }
+  .entrance-sequence-image { object-position: var(--shot-focus-mobile, center); filter: brightness(.92); }
+  .entrance-figure::after { background: linear-gradient(90deg, #06050580, transparent 30%, transparent 65%, #060505); }
+  .entrance-atmosphere { background: radial-gradient(ellipse at 75% 26%, #a9080052, transparent 65%), radial-gradient(ellipse at 5% 90%, #65050055, transparent 60%); }
+  .entrance-content { left: 7%; top: auto; bottom: max(8svh, 32px); width: 86%; transform: none; }
+  .entrance-name { font-size: clamp(52px, 17vw, 110px); line-height: .88; }
+  .entrance-role { margin-top: 20px; font-size: 8px; letter-spacing: .18em; }
+  .entrance-invitation { flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 26px; }
+  .entrance-tagline { font-size: 14px; }
+  .entrance-button { min-height: 52px; padding-inline: 23px; }
+  .entrance-current { width: 160%; margin-left: -30%; }
+  .entrance-edge { top: 25px; left: 7%; right: 7%; font-size: 6px; }
+  .entrance-edge > span:last-child { display: none; }
+  .entrance-light { width: 24%; }
+}
+@media (max-height: 650px) and (min-width: 761px) {
+  .entrance-content { top: 51%; left: 7%; }
+  .entrance-name { font-size: clamp(64px, 8vw, 105px); }
+  .entrance-role { margin-top: 18px; }
+  .entrance-invitation { flex-direction: row; align-items: center; margin-top: 25px; gap: 28px; }
+  .entrance-tagline { font-size: 14px; }
+  .entrance-edge { top: 22px; }
+}
+@media (max-height: 650px) and (max-width: 760px) {
+  .entrance-content { bottom: 6svh; }
+  .entrance-name { font-size: clamp(45px, 13.5vw, 76px); }
+  .entrance-role { margin-top: 14px; font-size: 7px; }
+  .entrance-invitation { gap: 18px; margin-top: 18px; }
+  .entrance-tagline { display: none; }
+  .entrance-figure { height: 90%; width: 90%; right: -25%; }
+  .entrance-button { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance *, .entrance *::before, .entrance *::after { animation: none !important; transition: none !important; }
+  .entrance-current-pulse, .entrance-light { display: none; }
+  .entrance[data-ready="false"] :is(.entrance-name, .entrance-role, .entrance-tagline, .entrance-figure, .entrance-button) { opacity: 1; }
+}

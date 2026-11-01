@@ -10,7 +10,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function MotionSystem() {
   const path = usePathname();
-  const intro = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
   const wipe = useRef<HTMLDivElement>(null);
@@ -35,17 +34,15 @@ export function MotionSystem() {
       };
       window.addEventListener('portfolio:contact-card', contactState);
       gsap.ticker.add(tick);
-      if (intro.current) {
-        let seen = true;
-        try { seen = sessionStorage.getItem('ig-intro') === 'seen'; sessionStorage.setItem('ig-intro', 'seen'); } catch { /* Storage can be disabled. Skip intro safely. */ }
-        if (!seen) {
-          gsap.set(intro.current, { display: 'grid' });
-          gsap.to(intro.current, { opacity: 0, duration: .45, delay: .65, onComplete: () => { if (intro.current) intro.current.style.display = 'none'; } });
-        }
-      }
       if (document.querySelector('[data-hero-char]')) gsap.from('[data-hero-char]', { yPercent: 115, rotate: 7, opacity: 0, stagger: .045, duration: 1.2, ease: 'expo.out', delay: .12 });
       if (document.querySelector('.hero-portrait')) gsap.from('.hero-portrait', { clipPath: 'inset(0 0 100% 0 round 140px 12px 12px 12px)', y: 30, duration: 1.25, delay: .2, ease: 'power4.inOut' });
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => gsap.from(el, { y: 45, opacity: 0, duration: .85, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 94%', once: true } }));
+      gsap.utils.toArray<HTMLElement>('[data-editorial-reveal]').forEach(el => gsap.fromTo(el,
+        { clipPath: 'inset(12% 0 88% 0)', opacity: .4 },
+        { clipPath: 'inset(0% 0 0% 0)', opacity: 1, duration: 1.15, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
+      gsap.utils.toArray<HTMLElement>('[data-editorial-drift]').forEach((el, i) => gsap.fromTo(el,
+        { y: scope.conditions?.small ? 0 : (i % 2 ? 18 : 8) },
+        { y: scope.conditions?.small ? 0 : (i % 2 ? -18 : -8), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
       const desktop = !scope.conditions.small;
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach(el => gsap.fromTo(el, { yPercent: desktop ? -3 : -1.5, scale: desktop ? 1.07 : 1.025 }, { yPercent: desktop ? 3 : 1.5, scale: 1, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
       gsap.utils.toArray<HTMLElement>('.academic-score-value').forEach(el => gsap.from(el, { yPercent: 105, rotate: 4, duration: 1.15, ease: 'expo.out', scrollTrigger: { trigger: el.parentElement, start: 'top 98%', once: true } }));
@@ -145,5 +142,5 @@ export function MotionSystem() {
     });
     return () => mm.revert();
   }, [path]);
-  return <><div ref={wipe} className="page-wipe" aria-hidden /><div ref={progress} className="scroll-progress" aria-hidden /><div ref={cursor} className="context-cursor" aria-hidden /><div ref={intro} className="intro" aria-hidden><div><span className="intro-line" /><strong>IVAN GEORGE<span className="red">.</span></strong><span className="eyebrow">FOUNDER. ENGINEER. BUILDER.</span></div></div></>;
+  return <><div ref={wipe} className="page-wipe" aria-hidden /><div ref={progress} className="scroll-progress" aria-hidden /><div ref={cursor} className="context-cursor" aria-hidden /></>;
 }
