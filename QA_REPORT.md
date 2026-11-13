@@ -82,3 +82,61 @@ Copy lint reports zero failures and two warnings. Em-dash warnings come from ver
 ## Recovery and publication
 
 Existing user changes were preserved before implementation. A baseline patch and source copies live in `.ua/reimagined-baseline/`. The original commit is recorded above. The GitHub Pages workflow and hosting configuration were preserved. This task builds and serves the local export on port 3015. Production publication and merge require separate authorization.
+
+## Final Taste gate
+
+GATE: OPEN 38 (rounds used up). Three supported review rounds were completed. There are 38 open preset findings and 17 warnings. No waivers were added. The raw findings are retained in `.ua/reimagined-qa/taste-gate-final.txt`, with the browser evidence and checker JSON.
+
+The open findings cover mandatory pictures in factual sections, a category-led commercial headline, fixed screen heights, kit-specific entrance/moment markers, the mandatory `.wrap` scaffold, strict split alignment and heading scales. The phone finding conflicts with the owner’s explicit real-contact requirement. The contrast finding applies the preset’s 7:1 text threshold to secondary metadata, whose tested color pairs meet AA normal-text contrast. The user’s editorial brief governs these choices. Independent visual review and the functional browser matrix are recorded separately.
+
+Every open finding is listed below in the checker’s own wording.
+
+```text
+FAIL no-visual        section#ventures "Two ventures. A practice in building."  [1440, 390]
+FAIL no-visual        section#engineering "Engineering from the problem outward."  [1440, 390]
+FAIL no-visual        section#academics "Academic record."  [1440, 390]
+FAIL no-visual        main#main > section.section.shell:nth-of-type(7) "Tools & disciplines."  [1440, 390]
+FAIL text-only        main#main > section.section.shell:nth-of-type(5) "Experience."  [1440, 390]
+FAIL text-only        section#contact "Good things start with a conversation."  [1440, 390]
+FAIL copy-headline    section.hero.shell > div.hero-main > div.hero-copy > h1 "Ideas become things that work."  [1440]
+FAIL copy-fact        section.hero.shell > div.hero-main > div.hero-copy > h1 "Ideas become things that work."  [1440]
+FAIL copy-headings    section#ventures > div.shell > div.section-heading > h2 "Two ventures. A practice in build  [1440]
+FAIL heading-scale    article.venture-story.venture-arc > div.venture-title > a > h3 "ARC"  [1440, 390]
+FAIL heading-scale    section#contact > div.shell > h2.contact-title "Good things start with a conversation."  [1440]
+FAIL text-contrast    div.venture-stories > article.venture-story.venture-carbon > div.venture-title > span "Fou  [1440, 390]
+FAIL effect-kind      (the page)  [1440]
+FAIL phone-number     section#contact > div.shell > div.contact-links > a:nth-of-type(2) "+91 7907129175"  [1440]
+FAIL hero-enter       main#main > section.hero.shell  [1440]
+FAIL moment-none      (the page)  [1440]
+FAIL section-height   footer.footer.shell "Ivan George.© 2026 Ivan GeorgeBack to to"  [1440]
+FAIL section-height   section#ventures "Two ventures.A practice in building.From"  [1440]
+FAIL section-height   section#engineering "Engineeringfrom the problem outward.Priv"  [1440]
+FAIL section-height   main#main > section.section.shell:nth-of-type(5) "Experience.2026 — PresentARCCo-FounderBu  [1440]
+FAIL section-height   section#contact "Good things startwith a conversation.Hav"  [1440]
+FAIL section-air      section#ventures > div.shell > div.venture-stories > article.venture-story.venture-arc "Co  [1440]
+FAIL section-air      section#ventures > div.shell > div.venture-stories > article.venture-story.venture-carbon   [1440]
+FAIL section-air      section#engineering > div.project-list "PII Privacy EnginePrivacy Engineering / "  [1440]
+FAIL one-section      section#ventures "Two ventures.A practice in building.From"  [1440]
+FAIL one-section      section#leadership "The work happenswith people.HackClub VIT"  [1440]
+FAIL one-section      main#main > section.section.shell:nth-of-type(8) "The personbehind the work.I’m drawn to t  [1440]
+FAIL container-edges  header.header "Skip to contentIvan George.VenturesEngin"  [1440]
+FAIL container-edges  footer.footer.shell "Ivan George.© 2026 Ivan GeorgeBack to to"  [1440]
+FAIL container-edges  main#main > section.hero.shell "Ideas becomethings that work.I’m Ivan Ge"  [1440]
+FAIL container-edges  header.header > div.shell.header-inner > a.skip-link "Skip to content"  [1440]
+FAIL container-edges  div.academic-record > div.academic-row:nth-of-type(2) > p.academic-score > span "%"  [1440]
+FAIL container-edges  div.academic-record > div.academic-row:nth-of-type(1) > p.academic-score > span "CGPA"  [1440]
+FAIL split-pair       section#ventures > div.shell > div.section-heading "Two ventures.A practice in building.Fr  [1440]
+FAIL split-pair       main#main > section.hero.shell > div.hero-main "Ideas becomethings that work.I’m Ivan Ge"  [1440]
+FAIL split-pair       section#engineering > div.section-heading "Engineeringfrom the problem outward.Priv"  [1440]
+FAIL split-pair       section#leadership > div.shell > div.leadership-editorial "I joined as a member, grew thro  [1440]
+FAIL container        page  [1440, 390]
+```
+
+## Evidence files
+
+- `.ua/reimagined-qa/home-1920.png`, `home-1440.png`, `home-768.png`, `home-390.png` hold final complete homepage captures.
+- Route introduction captures, menu and contact states are in the same folder.
+- `browser-results.json`, `route-browser-results.json` and `network-results.json` record final automated browser observations.
+- `design-critique.md`, `technical-audit.md` and `impeccable-detect.json` hold independent reviews.
+- `performance-final.json`, `performance-final.txt`, `copy-lint.txt` and `taste-gate-final.txt` preserve raw tool output.
+- `.ua/design/concepts.html` and `concepts-desktop.png` hold the three local design directions.
