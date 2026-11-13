@@ -1,6 +1,6 @@
 # Ivan George — personal portfolio
 
-A Next.js App Router portfolio: Ferrari red, authentic photography, dedicated case studies, coordinated GSAP/Lenis motion, and a glass contact card with a downloadable vCard. GitHub Actions builds a static `out/` artifact and publishes it to GitHub Pages.
+A Next.js App Router portfolio with warm-paper editorial layouts, natural-color photography, dedicated case studies, restrained GSAP motion and an accessible contact card with a downloadable vCard. GitHub Actions builds a static `out/` artifact and publishes main to GitHub Pages. The reimagined design is developed on `portfolio-reimagined`.
 
 Public origin: <https://ivan-george710.github.io>. Repository: <https://github.com/ivan-george710/Ivan-george710.github.io>.
 
@@ -21,7 +21,7 @@ On macOS/Linux, use `npm` in place of `npm.cmd`. The `.cmd` form avoids Windows 
 npm.cmd run dev
 ```
 
-Open <http://127.0.0.1:3005>. The dedicated loopback port avoids another existing local app on port 3000. No API keys, accounts, or environment variables are needed. Photos, icons, fonts, and resume are served locally. “Let’s talk” and “Start a conversation” open the glass business card; its email link opens the visitor’s email client. No form is collected or sent.
+Open <http://127.0.0.1:3005>. Photos, icons, fonts, and resume are served locally. “Let’s talk” and “Save my contact” open the paper contact card. Its email link opens the visitor’s email client. The local static redesign preview can also run on port 3015 with `node scripts/serve-static.mjs --port 3015`.
 
 ## Checks and production execution
 
@@ -41,6 +41,8 @@ npm.cmd run test:smoke -- http://127.0.0.1:3005
 For a production export, set `$env:NEXT_PUBLIC_SITE_URL='https://ivan-george710.github.io'` before building. `npm run start` serves `out/` with a plain static server; it does not run Next.js. `next typegen` runs before TypeScript so a fresh checkout can be checked before building.
 
 The smoke check validates all 12 pages (including the retained archived case study), selected-work ordering, transitions, internal links/anchors, headings, ARIA references, static scripts/styles/fonts/images, vCard, exact resume download, and 404 behavior. It writes `qa/smoke-results.json` (ignored). `node scripts/verify-export.mjs` also checks production canonicals, Open Graph URLs, indexing rules, sitemap, and export integrity. HTTP checks do not replace browser review.
+
+`npm run build` also runs `scripts/normalize-export.mjs` through npm's postbuild lifecycle. It adds dotted aliases for Windows-exported Next.js segment payloads so client prefetch URLs resolve on a plain static host. Existing payloads are retained and byte-checked. Linux exports whose filenames already match need no aliases.
 
 ## Pages
 
@@ -66,7 +68,8 @@ Metadata assets: `/opengraph-image.png`, `/icon.svg`, `/robots.txt`, `/sitemap.x
 - `data/portfolio.ts`: all identity, biography, roles, work, chapters, architecture, skills, and academic content.
 - `components/sections/`: composable narrative sections.
 - `components/work-detail.tsx`: shared case-study template.
-- `components/visuals/work-visual.tsx`: clearly labeled conceptual studies.
+- `DESIGN_DIRECTION.md`, `DESIGN_SYSTEM.md`, `MOTION_GUIDELINES.md`: the current creative and interaction system.
+- `FIGMA_HANDOFF.md`: editable local concepts, connection status and design-to-code mapping.
 - `components/animations/motion-system.tsx`: animation lifecycle and responsive motion settings.
 - `app/globals.css`: tokens, layouts, responsive compositions, keyframes.
 - `public/images/`: optimized authentic photographs.

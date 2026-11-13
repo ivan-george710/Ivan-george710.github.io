@@ -1,6 +1,17 @@
 import { academics } from '@/data/portfolio';
-import { SectionTitle } from '@/components/ui';
 
 export function Academics() {
-  return <section id="academics" className="section shell academics"><SectionTitle number="06" eyebrow="CONSISTENCY, ON RECORD" title={<>The foundation<span className="red">.</span></>}><p>Keeping the fundamentals strong.<br />Alongside everything I’m building.</p></SectionTitle><div className="academic-panel" data-reveal><div className="academic-panel-head eyebrow"><span>ACADEMIC RECORD</span><span>DISCIPLINE OVER TIME ↗</span></div>{academics.map(item => <div className="academic-row" key={item.n}><span className="academic-number">/{item.n}</span><div className="academic-school"><h3>{item.school}</h3><p>{item.detail}</p><span className="academic-date">{item.date}</span></div><div className="academic-score"><span className="academic-score-mask"><span className="academic-score-value">{item.score}</span></span><span className="academic-score-unit">{item.unit}</span></div></div>)}<div className="academic-panel-foot eyebrow">BUILDING WELL STARTS WITH LEARNING WELL.</div></div><div className="impact-index" data-reveal><div><strong>02</strong><span>CARBONCTRL LOIs</span><p>Letters of intent.<br />Evidence of market interest.</p></div><div><strong>04</strong><span>ARC CO-FOUNDERS</span><p>A shared venture.<br />An early-stage team.</p></div><div><strong>03</strong><span>CONNECTED DISCIPLINES</span><p>Build. Found. Lead.<br />One way of working.</p></div></div></section>;
+  return (
+    <section id="academics" className="section shell academics">
+      <div className="academic-heading"><h2>Academic record.</h2><p>Computer science, studied alongside<br />the practice of making things.</p></div>
+      <div className="academic-record">
+        {academics.map(item => (
+          <div className="academic-row" key={item.n}>
+            <div><h3>{item.school}</h3><p>{item.detail}</p><span>{item.date}</span></div>
+            <p className="academic-score">{item.score}<span>{item.unit}</span></p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }

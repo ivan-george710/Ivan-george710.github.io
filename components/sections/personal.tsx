@@ -1,7 +1,15 @@
-import Image from 'next/image';
+import { PortfolioPhoto } from '@/components/portfolio-photo';
 import { person } from '@/data/portfolio';
 import { Action } from '@/components/ui';
 
 export function Personal() {
-  return <section className="section shell personal"><div className="personal-photographs"><div className="personal-photo" data-reveal><Image src="/images/candid.webp" alt="Ivan seated among fellow attendees at a technical community event" fill sizes="(max-width: 700px) 100vw, 48vw" data-parallax /><span className="photo-label eyebrow">OFF THE PAGE. IN THE ROOM.</span></div><figure className="microphone-story" data-editorial-drift><div className="editorial-photo microphone-frame" data-thread-exclude data-editorial-reveal><Image src="/images/ivan-speaking-microphone.webp" alt="Ivan George speaking into a handheld microphone against a light background" width={464} height={464} sizes="(max-width: 760px) 52vw, 25vw" data-parallax /></div><figcaption className="eyebrow">A VOICE BEHIND THE IDEAS.</figcaption></figure></div><div className="personal-copy" data-reveal><span className="eyebrow red">08 / BEHIND THE WORK</span><h2>Beyond<br />the build<span className="red">.</span></h2><p className="personal-lead">I’m drawn to the space between having an idea and making it real.</p><p>That usually means learning something new, figuring out what actually matters, and working with the right people to build it. At VIT Chennai, that curiosity moves between computer science, startup building, and the technical community around me.</p><p>I’m still early in that journey. I want the things I build — and the way I work with people — to speak for it.</p><Action href={person.resume} download>Download my resume</Action></div></section>;
+  return (
+    <section className="section shell personal">
+      <div className="personal-copy"><h2>The person<br />behind the work.</h2><p className="personal-lead">I’m drawn to the space between having an idea and making it real.</p><p>That usually means learning something new, figuring out what actually matters, and working with the right people to build it. At VIT Chennai, that curiosity moves between computer science, startup building, and the technical community around me.</p><Action href={person.resume} download>Download my resume</Action></div>
+      <div className="personal-photographs">
+        <div className="candid-photo"><PortfolioPhoto name="candid" alt="Ivan seated among fellow attendees, looking down thoughtfully" width={1280} height={853} sizes="(max-width: 700px) 100vw, 42vw" data-source="client" data-subject="Ivan candid" /></div>
+        <div className="microphone-photo"><PortfolioPhoto name="ivan-speaking-microphone" alt="Ivan speaking into a handheld microphone" width={464} height={464} sizes="(max-width: 700px) 44vw, 200px" data-source="client" data-subject="Ivan speaking" /></div>
+      </div>
+    </section>
+  );
 }

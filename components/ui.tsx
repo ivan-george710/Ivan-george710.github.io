@@ -7,11 +7,15 @@ export function Arrow({ down = false }: { down?: boolean }) {
 }
 
 export function Action({ href, children, primary = false, download = false, className = '' }: { href: string; children: ReactNode; primary?: boolean; download?: boolean; className?: string }) {
-  return <Link href={href} download={download || undefined} className={`action ${primary ? 'action-primary' : ''} ${className}`} data-magnetic><span>{children}</span><Arrow /></Link>;
+  const actionClass = `action ${primary ? 'action-primary' : ''} ${className}`;
+  const content = <><span>{children}</span><Arrow /></>;
+
+  if (download) return <a href={href} download className={actionClass}>{content}</a>;
+  return <Link href={href} className={actionClass}>{content}</Link>;
 }
 
-export function SectionTitle({ number, eyebrow, title, children }: { number: string; eyebrow: string; title: ReactNode; children?: ReactNode }) {
-  return <div className="section-heading" data-reveal><div className="eyebrow"><span className="red">{number} /</span> {eyebrow}</div><div className="heading-row"><h2>{title}</h2>{children && <div className="heading-aside">{children}</div>}</div></div>;
+export function SectionTitle({ title, children }: { title: ReactNode; children?: ReactNode }) {
+  return <div className="section-heading"><h2>{title}</h2>{children && <div className="heading-aside">{children}</div>}</div>;
 }
 
 export function Tags({ items }: { items: string[] }) {

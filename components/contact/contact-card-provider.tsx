@@ -69,11 +69,11 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
         return;
       }
       sequence.current = gsap.timeline()
-        .fromTo(dimmer.current, { opacity: 0 }, { opacity: 1, duration: .35 }, 0)
-        .fromTo(glow.current, { opacity: 0, scale: .75 }, { opacity: 1, scale: 1, duration: .85, ease: 'power3.out' }, 0)
-        .fromTo(shell.current, { y: 48, scale: .94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .72, ease: 'expo.out' }, .04)
-        .fromTo(reveals, { y: 17, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0)', stagger: .055, duration: .5, ease: 'power3.out' }, .16)
-        .fromTo('.contact-card-reflection', { xPercent: -150, opacity: 0 }, { xPercent: 180, opacity: .4, duration: 1.1, ease: 'power2.inOut' }, .14);
+        .fromTo(dimmer.current, { opacity: 0 }, { opacity: 1, duration: .2 }, 0)
+        .fromTo(glow.current, { opacity: 0, scale: .75 }, { opacity: 1, scale: 1, duration: .26, ease: 'power3.out' }, 0)
+        .fromTo(shell.current, { y: 48, scale: .94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .26, ease: 'expo.out' }, .04)
+        .fromTo(reveals, { y: 17, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0)', stagger: .025, duration: .22, ease: 'power3.out' }, .16)
+        .fromTo('.contact-card-reflection', { xPercent: -150, opacity: 0 }, { xPercent: 180, opacity: .4, duration: .2, ease: 'power2.inOut' }, .14);
     });
   }, []);
 
@@ -85,7 +85,7 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
     context.current?.add(() => {
       sequence.current = gsap.timeline({ onComplete: () => dialog.current?.close() })
         .to('[data-card-reveal]', { opacity: 0, y: -7, stagger: .012, duration: .18 }, 0)
-        .to(shell.current, { y: 26, scale: .97, opacity: 0, duration: .32, ease: 'power3.inOut' }, .03)
+        .to(shell.current, { y: 26, scale: .97, opacity: 0, duration: .18, ease: 'power3.inOut' }, .03)
         .to([dimmer.current, glow.current], { opacity: 0, duration: .28 }, .08);
     });
   }, []);
@@ -101,33 +101,11 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
       gsap.set([shell.current, dimmer.current, glow.current, ...element.querySelectorAll('[data-card-reveal]')], { clearProps: 'transform,opacity,clipPath' });
       gsap.set(element.querySelector('.contact-card-reflection'), { opacity: 0 });
     };
-    const mm = gsap.matchMedia();
-    mm.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-      const rotateX = gsap.quickTo(glass.current, 'rotationX', { duration: .45, ease: 'power3.out' });
-      const rotateY = gsap.quickTo(glass.current, 'rotationY', { duration: .45, ease: 'power3.out' });
-      const move = (event: PointerEvent) => {
-        if (!element.open || closing.current) return;
-        const rect = shell.current!.getBoundingClientRect();
-        const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2));
-        const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2));
-        rotateX(-y * 4.5); rotateY(x * 4.5);
-        glass.current?.style.setProperty('--contact-light-x', `${(x + 1) * 50}%`);
-        glass.current?.style.setProperty('--contact-light-y', `${(y + 1) * 50}%`);
-      };
-      const leave = () => { rotateX(0); rotateY(0); };
-      const surface = glass.current!;
-      surface.addEventListener('pointermove', move, { passive: true });
-      surface.addEventListener('pointerleave', leave);
-      return () => {
-        surface.removeEventListener('pointermove', move); surface.removeEventListener('pointerleave', leave);
-        surface.style.removeProperty('--contact-light-x'); surface.style.removeProperty('--contact-light-y');
-      };
-    });
     preference.addEventListener('change', settle);
     return () => {
       preference.removeEventListener('change', settle);
       if (copyTimer.current) clearTimeout(copyTimer.current);
-      sequence.current?.kill(); mm.revert(); ctx.revert(); unlock();
+      sequence.current?.kill(); ctx.revert(); unlock();
     };
   }, [unlock]);
 
@@ -206,7 +184,7 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
               </button>}
             </div>)}
           </div>
-          <div className="contact-card-bottom" data-card-reveal><a className="action action-primary contact-card-save" href={`/${CONTACT_FILE_NAME}`} download={CONTACT_FILE_NAME} data-magnetic onClick={download}><span>{ready ? 'CONTACT FILE READY' : 'SAVE CONTACT'}</span><Download className="contact-download-icon" size={19} strokeWidth={1.6} aria-hidden="true" /></a><p>Let’s build something real.</p></div>
+          <div className="contact-card-bottom" data-card-reveal><a className="action action-primary contact-card-save" href={`/${CONTACT_FILE_NAME}`} download={CONTACT_FILE_NAME} data-magnetic onClick={download}><span>{ready ? 'Contact file ready' : 'Save contact'}</span><Download className="contact-download-icon" size={19} strokeWidth={1.6} aria-hidden="true" /></a><p>Let’s build something real.</p></div>
           <div className="contact-card-notice" role="status" aria-live="polite" aria-atomic="true">{notice}</div>
         </div>
       </div>

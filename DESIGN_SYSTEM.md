@@ -1,47 +1,51 @@
-# Design system
+# Portfolio design system
 
-## V2 visual direction (current)
+## Typography
 
-Electric crimson `#F50032`, signature red `#E60026`, vivid scarlet `#FF3048`, cherry `#C90030`, burgundy `#610018`, near black `#090507`, soft white `#FFF6F5`. Red is the atmosphere in the hero, academic chapter, menu, venture studies, case-study title fields, and contact ending. Dark editorial sections provide rhythm between them. The original tokens below describe V1; the V2 token block at the end of `app/globals.css` is authoritative.
+Instrument Serif supplies the name masthead, display headings, case-study titles and academic numerals. Its italic is reserved for selected editorial statements. DM Sans supplies body copy, navigation, metadata and controls. Both fonts are self-hosted under `public/fonts/`, with their SIL Open Font License files included.
 
-All photographs retain natural color. No grayscale, desaturation, luminosity blending or dark event-photo overlay remains. The leadership caption now sits on a separate red field below the full-width photograph. A small lower-edge gradient makes the hero caption legible without covering the face.
+Body text is 16 px with 1.65 leading. Desktop display sizes range from 60–112 px. Section headings range from 48–76 px. Project titles are 42 px on desktop and 36 px on mobile. Mobile cover titles use 56–60 px. Factual labels use 12–14 px. All core text remains live HTML.
 
-Illuminated glass uses translucent cherry/burgundy gradients, high reflective edges, controlled blur and inset highlights. Pointer-following light appears only on fine pointers; all touch content remains directly accessible. White text replaces red-on-red accents inside bright chapters.
+## Color tokens
 
-The timeline retains native details/summary semantics and adds measured expansion, animated collapse, clip masks, staggered content, plus/minus morph, header sweep, numbered editorial layout and luminous borders. Fullscreen navigation remains a native modal with real links and gains a GSAP red-field reveal plus staggered masked labels. Every motion has a reduced-motion fallback. Existing content and route structure are preserved.
+| Token | Value | Role |
+| --- | --- | --- |
+| paper | `#f3f0e8` | Primary background |
+| surface | `#e9e7dd` | Venture section and supporting surfaces |
+| ink | `#252a26` | Text and primary rules |
+| muted | `#62675f` | Secondary metadata |
+| accent | `#315845` | Links, selected emphasis, focus and contact field |
+| line | `#252a2630` | Subtle editorial rules |
+| leadership field | `#dfe3d8` | Photography chapter |
 
-## Direction
+Case-study covers use low-chroma subject-related tones. ARC shares the leadership green, CarbonCTRL uses `#e7dfce`, event work uses `#e0e7e8`, interview work uses `#e8e3da`, and security uses the base surface. Photographs retain their original color.
 
-An editorial founder’s portfolio: giant typographic identity, documentary photography, patient negative space, selective red-glass surfaces, and strong information hierarchy. The owner’s two references drive the academic panel and translucent venture studies. The rest of the page uses quieter black surfaces so these moments retain emphasis.
+## Layout and spacing
 
-## Tokens
+The page uses equal outer gutters with `clamp(24px, 5.55vw, 96px)` and a maximum content width of 1440 px. Sections use content-led height and 80–144 px desktop padding. Mobile sections use 72 px padding. Working gaps use 8, 12, 16, 20, 24, 32, 40, 48 and 64 px values.
 
-| Token | Value | Use |
-|---|---|---|
-| Background | `#050505` | Canvas |
-| Secondary surface | `#0B0507` | Quiet depth |
-| Crimson | `#D60025` | Primary actions |
-| Deep red | `#700014` | Ambient forms |
-| Highlight | `#FF163A` | Fine accents, focus, emphasis |
-| White | `#F7F5F5` | Primary content |
-| Muted | `#A7A0A2` | Readable supporting copy |
+The 100 px desktop masthead sits in normal flow. The hero fills the remaining initial viewport where its content fits. On mobile the masthead is 80 px and the portrait/biography form their own compact two-column composition. Following chapters expand with their content.
 
-Metadata annotations may be smaller and more muted than body text; critical content is repeated in readable text and not conveyed only through decorative labels.
+## Components
 
-## Typography and layout
+- Text navigation and a full-screen native dialog expose all routes. The first keyboard stop is Skip to content.
+- Actions are square, restrained and at least 44 px tall. The primary action uses forest green. Underlined text actions are secondary.
+- Ventures are open essays with role, dates, product direction and verified evidence.
+- Engineering is a title-led index with All work, AI & security and Applications filters. Category counts derive from the data.
+- Experience uses native details/summary controls. GNX opens initially to surface professional experience.
+- Academic results use tabular structure and clear serif scores.
+- Contact is a forest-green closing field with email, phone, social links, resume and vCard. The contact dialog uses a flat paper surface.
+- Case studies use topic-colored covers, source-driven chapters, chapter navigation, conceptual system flows and next-work links.
+- PortfolioPhoto pairs the original Next Image fallback with responsive picture sources from 256–960 px. The hero loads eagerly with high fetch priority.
 
-Geist Sans, locally served. Display weights 500–650, tight tracking, fluid sizes. Small uppercase labels establish chapter and role context. Body copy uses relaxed line-height. Layout: maximum 1800px, fluid gutters from 24 to 96px, a distinct narrative per section. No progress bars or skill percentages.
+## Responsive behavior
 
-Hero: identity typography overlaps an authentic extracted portrait. Desktop uses asymmetrical spatial layering. Mobile moves the photograph below the name, then follows it with the statement and actions; it does not scale down a desktop canvas.
+At 1050 px, experience and capabilities become single-column layouts. At 700 px, the desktop navigation gives way to the menu control, content splits stack, venture titles scale down, project rows prioritize titles, and the case-study chapter navigation becomes a wrapping list. Architecture flows become vertical. The 320 px width receives explicit overflow verification.
 
-Work: ARC is first and receives the larger desktop column. Product studies communicate intent without presenting invented screenshots. Engineering uses a filterable editorial index rather than a wall of identical cards. Leadership uses a full-width documentary photograph. Academics uses the reference’s thin dividers, rounded frame, and opposing crimson pools.
+## Motion and browser details
 
-## Surfaces
+The ease-out token is `cubic-bezier(.23, 1, .32, 1)`. Movement is concentrated in the hero entrance, one leadership crop reveal and pointer feedback. Native scrolling handles all anchors. Selection, scrollbar colors, focus rings, hover and active states use the same palette. Reduced motion preserves content and control state without movement. `MOTION_GUIDELINES.md` records exact timing.
 
-15–30px radii for framed panels; smaller radii for controls. Glass uses translucent red-black gradients, a thin reflective border, an inset highlight, restrained shadow, and backdrop blur. Glass is limited to a few product surfaces, so it does not turn the entire site into an interface dashboard.
+## Source of truth
 
-## Interaction
-
-Hover accents are supplemental. Every destination is a real link and every action a native control. Project filters use pressed-state buttons. Capability navigation uses ARIA tabs with Up/Down/Home/End controls. Timeline uses native details/summary. Menu uses native modal dialog with browser focus containment, Escape, and focus return. Skip link and explicit focus outlines support keyboard navigation.
-
-Touch uses the same visible project links and generous targets; no hover-only content is necessary to understand a project. Mobile keeps native scrolling. Reduced motion disables entrance, parallax, ambient drift, magnetic and cursor behavior. The base server-rendered content is visible before animation initializes.
+`app/globals.css` and `app/contact-card.css` implement these tokens. `data/portfolio.ts` owns all structured identity, experience, academic and project records. `CONTENT_VERIFICATION.md` describes the evidence for claims. Historical visual docs describe earlier versions and remain recovery context.

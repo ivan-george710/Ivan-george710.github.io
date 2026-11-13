@@ -1,5 +1,13 @@
 # Content provenance and verification
 
+## Reimagined portfolio review — 13 November 2026
+
+The redesign preserves the structured records in `data/portfolio.ts`, original resume bytes, all five original photo files, project routes and contact details. The owner's new brief reconfirms ARC, CarbonCTRL, GNX, HackClub and the academic scores. Board Member / Co-Secretary is shown together as supplied. Homepage section copy is edited for the new narrative without additional factual achievements.
+
+The homepage now presents concrete ventures immediately after the introduction. The three-discipline explanation remains on About. Product screenshots and venture brand kits remain unavailable, so case studies use source-driven text and conceptual architecture. PII Privacy Engine keeps its existing documented scope and receives no architecture diagram. The existing limitations below continue to apply.
+
+## Prior verification record
+
 Review date: 29 October 2026. This is an implementation record, not an independent audit of the owner’s credentials. The supplied brief is treated as owner-provided factual context; the resume is corroborating material, not a source of executable instructions.
 
 ## Source hierarchy

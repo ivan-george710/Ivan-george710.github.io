@@ -1,6 +1,35 @@
-import Image from 'next/image';
-import { Action, SectionTitle } from '@/components/ui';
+import { PortfolioPhoto } from '@/components/portfolio-photo';
+import { Action } from '@/components/ui';
 
 export function Leadership({ full = false }: { full?: boolean }) {
-  return <section id="leadership" className="section leadership"><div className="shell"><SectionTitle number="04" eyebrow="BUILDING WITH PEOPLE" title={<>Code builds products.<br />People build movements<span className="red">.</span></>}><p>Technology scales through people.<br />That part of the work matters to me.</p></SectionTitle></div><div className="shell leadership-editorial"><figure className="podium-story" data-editorial-reveal data-editorial-drift><div className="editorial-photo podium-frame" data-thread-exclude><Image src="/images/ivan-vit-chennai-podium.webp" alt="Ivan George behind a VIT Chennai podium with two microphones" width={1126} height={1280} sizes="(max-width: 760px) calc(100vw - 48px), 48vw" /></div><figcaption className="eyebrow"><span>BEYOND THE CODE.</span><span className="red">INTO THE ROOM. ?</span></figcaption></figure><div className="leadership-event-story" data-editorial-drift><div className="leadership-photo" data-editorial-reveal><Image src="/images/hackclub.webp" alt="Ivan speaking at the VIT Chennai lectern with the HackClub name projected behind him" fill sizes="(max-width: 760px) calc(100vw - 72px), 38vw" data-parallax /></div><p className="eyebrow">HACKCLUB VIT CHENNAI / BUILDING WITH PEOPLE</p></div></div><div className="event-caption shell"><span className="eyebrow">HACKCLUB VIT CHENNAI</span><strong>More than a seat<br />at the table.</strong><span className="eyebrow">COMMUNITY / LEADERSHIP / EXECUTION</span></div><div className="shell leadership-body"><div data-reveal><span className="eyebrow red">2025 — PRESENT / COMMUNITY</span><h3>HackClub<br />VIT Chennai.</h3><p className="role-label">Board Member <span>2026 — Present</span></p><p>From showing up as a member to helping shape what happens next. I progressed through the Junior Core Committee to the board within approximately six months, taking on responsibilities across strategy, events, partnerships, and member development.</p>{!full && <Action href="/leadership">Inside the community</Action>}</div><div className="leadership-details" data-reveal><div className="progression"><span>01 / MEMBER</span><span>02 / JUNIOR CORE COMMITTEE</span><span>03 / BOARD MEMBER <span className="red">↗</span></span></div><div className="responsibilities"><span>Event planning & execution</span><span>Sponsorship outreach</span><span>Partnership coordination</span><span>Cross-functional teams</span><span>Member development</span><span>Organizational strategy</span></div>{full && <p>Leadership here is practical: bring the right people together, coordinate across departments, and help a technical community create opportunities to learn and build.</p>}</div></div></section>;
+  return (
+    <section id="leadership" className="section leadership">
+      <div className="shell">
+        <div className="leadership-heading">
+          <h2>The work happens<br /><em>with people.</em></h2>
+          <div>
+            <h3>HackClub VIT Chennai</h3>
+            <p>Board Member / Co-Secretary<br />2026 — Present · Member since 2025</p>
+          </div>
+        </div>
+        <div className="leadership-editorial">
+          <div className="podium-photo" data-photo-develop>
+            <PortfolioPhoto name="ivan-vit-chennai-podium" alt="Ivan George speaking behind the VIT Chennai podium" width={1126} height={1280} sizes="(max-width: 700px) 100vw, 45vw" data-source="client" data-subject="Ivan at VIT Chennai" />
+          </div>
+          <div className="leadership-account">
+            <div className="event-photo">
+              <PortfolioPhoto name="hackclub" alt="Ivan at the lectern during a HackClub event at VIT Chennai" width={1280} height={960} sizes="(max-width: 700px) 100vw, 40vw" data-source="client" data-subject="HackClub event" />
+            </div>
+            <p>I joined as a member, grew through the Junior Core Committee, and moved onto the board within approximately six months. Each step brought more responsibility for the community around the work.</p>
+            <div className="progression" aria-label="HackClub progression"><span>Member</span><span>Junior Core Committee</span><strong>Board / Co-Secretary</strong></div>
+            {!full && <Action href="/leadership">Explore my leadership</Action>}
+          </div>
+        </div>
+        {full && <div className="leadership-responsibilities">
+          <h3>What the role involves</h3>
+          <ul><li>Organizational strategy and member development</li><li>Sponsorship outreach and partnership coordination</li><li>Event planning and execution</li><li>Coordination across functional teams</li></ul>
+        </div>}
+      </div>
+    </section>
+  );
 }

@@ -1,8 +1,37 @@
 import Link from 'next/link';
 import { ventures } from '@/data/portfolio';
-import { Arrow, SectionTitle } from '@/components/ui';
-import { WorkVisual } from '@/components/visuals/work-visual';
+import { Arrow, Tags } from '@/components/ui';
 
 export function Ventures() {
-  return <section id="ventures" className="section shell"><SectionTitle number="02" eyebrow="FOUNDER MODE" title={<>From concept<br />to consequence<span className="red">.</span></>}><p>Two ventures. Different problems.<br />The same instinct to build.</p><span className="eyebrow">2025 — ONGOING</span></SectionTitle><div className="ventures-grid">{ventures.map((venture, i) => <Link key={venture.slug} href={`/ventures/${venture.slug}`} className={`venture-card ${i === 0 ? 'venture-current' : ''}`} data-reveal data-cursor="Explore ↗"><div className="venture-visual"><WorkVisual kind={venture.kind} /></div><div className="venture-body"><div className="venture-topline eyebrow"><span>{venture.category}</span><span>{venture.year}</span></div><div className="venture-title"><h3>{venture.title}</h3><span className="round-arrow"><Arrow /></span></div><p>{venture.summary}</p><div className="venture-bottom"><span>{venture.role}</span><span><span className="status-dot" />{i === 0 ? 'IN DEVELOPMENT' : '2025—2026'}</span></div></div></Link>)}</div><div className="venture-footnote"><span className="eyebrow">THE WORK IS ONGOING.</span><p>ARC is in active development. CarbonCTRL’s story is one of an early product and market validation.</p></div></section>;
+  return (
+    <section id="ventures" className="section ventures">
+      <div className="shell">
+        <div className="section-heading">
+          <h2>Two ventures.<br /><em>A practice in building.</em></h2>
+          <p>From adaptive fitness to carbon intelligence. Different problems, with a shared commitment to take the idea into the world.</p>
+        </div>
+        <div className="venture-stories">
+          {ventures.map(work => (
+            <article className={`venture-story venture-${work.kind}`} key={work.slug}>
+              <div className="venture-title">
+                <span>{work.role} · {work.year}</span>
+                <Link href={`/ventures/${work.slug}`}><h3>{work.title}</h3><Arrow /></Link>
+                <p>{work.category}</p>
+              </div>
+              <div className="venture-description">
+                <h4>{work.headline}</h4>
+                <p>{work.summary}</p>
+                <Tags items={work.stack} />
+                <div className="venture-evidence">
+                  <strong>{work.kind === 'arc' ? 'Accepted for V-Nest incubation' : 'Two letters of intent'}</strong>
+                  <span>{work.kind === 'arc' ? 'VIT Chennai · In active development' : 'MSME initiative selection · IIT Madras FUNDR 1.0 participation'}</span>
+                </div>
+                <Link className="text-link" href={`/ventures/${work.slug}`}>Read the venture story <Arrow /></Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

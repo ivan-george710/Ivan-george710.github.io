@@ -5,7 +5,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 const base = process.argv[2] || 'http://127.0.0.1:3005';
 const routes = [
   ['/', 'Ivan George'], ['/about', 'Curiosity.'], ['/projects', 'The workbench'],
-  ['/leadership', 'Build the room.'], ['/contact', 'Let’s build'],
+  ['/leadership', 'Build the room.'], ['/contact', 'Good things start'],
   ['/ventures/arc', 'ARC'], ['/ventures/carbonctrl', 'CarbonCTRL'],
   ['/projects/pii-privacy-engine', 'PII Privacy Engine'],
   ['/projects/promptshield', 'PromptShield'], ['/projects/orvio', 'Orvio'],
@@ -41,7 +41,7 @@ for (const route of ['/', '/projects']) {
   assert.deepEqual(rows.map(tag => tag.match(/href="\/projects\/([^"/]+)\/?"/)?.[1]), selection, `${route} selected work order`);
   const filterLabels = [...pages.get(route).matchAll(/<button\b[^>]*aria-pressed="(?:true|false)"[^>]*>([\s\S]*?)<\/button>/g)]
     .map(match => match[1].replace(/<[^>]+>/g, '').replaceAll('&amp;', '&'));
-  assert.deepEqual(filterLabels, ['All work04', 'AI & security03', 'Applications & IoT01'], `${route} filter counts`);
+  assert.deepEqual(filterLabels, ['All work04', 'AI & security03', 'Applications01'], `${route} filter counts`);
   for (const row of rows) assert(row.includes('data-transition'), `${route} project transition hook`);
   const index = pages.get(route).split('class="project-list"')[1]?.split('</section>')[0];
   assert(index && !index.includes('structural-health-monitoring'), `${route} archived work excluded`);

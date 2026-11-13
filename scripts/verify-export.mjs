@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import path from 'node:path';
 
 const origin = 'https://ivan-george710.github.io';
 const routes = ['/', '/about/', '/contact/', '/leadership/', '/projects/',
@@ -29,4 +30,14 @@ for (const name of ['portrait', 'hackclub', 'candid']) assert.deepEqual(await re
 assert.deepEqual((await readFile('out/opengraph-image.png')).subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), 'PNG preview');
 assert((await readFile('out/Ivan_George.vcf', 'utf8')).startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\n'), 'Static contact file');
 await stat('out/.nojekyll'); await stat('out/404.html');
+// Windows segment files must also exist at the dotted URLs requested by Next.
+for (const file of await readdir('out', { recursive: true, withFileTypes: true })) {
+  if (!file.isFile() || !file.name.endsWith('.txt')) continue;
+  const source = path.join(file.parentPath, file.name);
+  const parts = path.relative('out', source).split(path.sep);
+  const segmentStart = parts.findIndex(part => part.startsWith('__next.'));
+  if (segmentStart < 0 || segmentStart === parts.length - 1) continue;
+  const alias = path.join('out', ...parts.slice(0, segmentStart), parts.slice(segmentStart).join('.'));
+  assert.deepEqual(await readFile(alias), await readFile(source), `Segment payload alias ${alias}`);
+}
 console.log(`PASS: ${routes.length} exported pages, canonical/OG/indexing metadata, sitemap, static assets, original photos/resume, PNG and vCard.`);

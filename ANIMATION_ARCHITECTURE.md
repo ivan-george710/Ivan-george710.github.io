@@ -1,5 +1,7 @@
 # Animation architecture
 
+The reimagined design uses the route-scoped GSAP system documented in `MOTION_GUIDELINES.md`. The V1/V2 sections below describe historical implementations retained for recovery. EntranceExperience, CrimsonThread, Lenis and CinematicAccordion are unmounted in the current layout.
+
 ## V2 additions (current)
 
 No new dependencies or animation engines. Existing GSAP/ScrollTrigger and Lenis remain the system. The V1 notes below are retained as implementation history where not superseded here.
