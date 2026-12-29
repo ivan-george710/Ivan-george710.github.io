@@ -6,11 +6,8 @@ export function Leadership({ full = false }: { full?: boolean }) {
     <section id="leadership" className="section leadership">
       <div className="shell">
         <div className="leadership-heading">
-          <h2>The work happens<br /><em>with people.</em></h2>
-          <div>
-            <h3>HackClub VIT Chennai</h3>
-            <p>Board Member / Co-Secretary<br />2026 — Present · Member since 2025</p>
-          </div>
+          <h2>HackClub <em>VIT Chennai</em></h2>
+          <p>Board Member / Co-Secretary<br />2026 — Present · Member since 2025</p>
         </div>
         <div className="leadership-editorial">
           <div className="podium-photo" data-photo-develop>
@@ -20,14 +17,15 @@ export function Leadership({ full = false }: { full?: boolean }) {
             <div className="event-photo">
               <PortfolioPhoto name="hackclub" alt="Ivan at the lectern during a HackClub event at VIT Chennai" width={1280} height={960} sizes="(max-width: 700px) 100vw, 40vw" data-source="client" data-subject="HackClub event" />
             </div>
-            <p>I joined as a member, grew through the Junior Core Committee, and moved onto the board within approximately six months. Each step brought more responsibility for the community around the work.</p>
-            <div className="progression" aria-label="HackClub progression"><span>Member</span><span>Junior Core Committee</span><strong>Board / Co-Secretary</strong></div>
-            {!full && <Action href="/leadership">Explore my leadership</Action>}
+            <p>I joined as a member, grew through the Junior Core Committee, and moved onto the board within six months. Each step brought more responsibility for the community around the work.</p>
+
+            {!full && <Action href="/leadership#leadership">More from HackClub</Action>}
           </div>
         </div>
+        <div className="progression" aria-label="HackClub progression"><b>6 months</b><span>Member</span><span>Junior Core Committee</span><strong>Board / Co-Secretary</strong></div>
         {full && <div className="leadership-responsibilities">
-          <h3>What the role involves</h3>
-          <ul><li>Organizational strategy and member development</li><li>Sponsorship outreach and partnership coordination</li><li>Event planning and execution</li><li>Coordination across functional teams</li></ul>
+
+          <ul><li>Organizational strategy and member development</li><li>Sponsorship outreach and partnership coordination</li><li>Flagship event planning and execution</li><li>Coordination across functional teams</li></ul><p>For student-club sponsorship work, I built an internal CRM that keeps sponsor records, event-linked outreach, activity notes and spreadsheet imports together.</p>
         </div>}
       </div>
     </section>

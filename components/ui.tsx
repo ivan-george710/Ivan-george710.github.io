@@ -14,10 +14,6 @@ export function Action({ href, children, primary = false, download = false, clas
   return <Link href={href} className={actionClass}>{content}</Link>;
 }
 
-export function SectionTitle({ title, children }: { title: ReactNode; children?: ReactNode }) {
-  return <div className="section-heading"><h2>{title}</h2>{children && <div className="heading-aside">{children}</div>}</div>;
-}
-
 export function Tags({ items }: { items: string[] }) {
   return <div className="tags">{items.map(item => <span key={item}>{item}</span>)}</div>;
 }

@@ -8,3 +8,6 @@ tmp/
 qa/
 reference/
 next-env.d.ts
+
+# Local Understand Anything analysis (never publish with the static site).
+.ua/

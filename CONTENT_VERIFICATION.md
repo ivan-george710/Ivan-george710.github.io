@@ -1,5 +1,17 @@
 # Content provenance and verification
 
+## December 2026 portfolio sources
+
+The supplied engineering and operations PDFs are the sources for education, GNX, venture roles, HackClub progression and the internal sponsorship CRM. Both are distributed byte-for-byte under their original filenames. Historical notes below describe earlier site versions.
+
+| Published evidence | Source and scope |
+| --- | --- |
+| MedRAG retrieval and privacy experiments | [Optimization report](https://github.com/Ivan-george710/MedRAG/blob/HEAD/OPTIMIZATION_REPORT.md). The historical retrieval improvement uses opt-in hybrid retrieval and reranking. All four approaches tied on the challenge set. Privacy F1 refers to historical exact spans. |
+| MedRAG test count | [Final release report](https://github.com/Ivan-george710/MedRAG/blob/HEAD/FINAL_RELEASE_REPORT.md). The 79 tests belong to this project release. The policies are fictional. |
+| Cadence regression counts | [Development report, section 22](https://github.com/Ivan-george710/cadence-pii-guard/blob/HEAD/DEVELOPMENT_REPORT.md). Presentation acceptance on 28 November records 302 Python and 42 React tests. Windows stabilization recorded 302 and 40. |
+| CarbonCTRL validation | The operations résumé records two letters of intent, MSME initiative selection and FUNDR 1.0 participation. Revenue and emission reductions are unverified. |
+| PromptShield | The engineering résumé describes a local pre-prompt DLP checkpoint. A public repository, latency benchmark and detection accuracy remain unverified. |
+
 ## Reimagined portfolio review — 13 November 2026
 
 The redesign preserves the structured records in `data/portfolio.ts`, original resume bytes, all five original photo files, project routes and contact details. The owner's new brief reconfirms ARC, CarbonCTRL, GNX, HackClub and the academic scores. Board Member / Co-Secretary is shown together as supplied. Homepage section copy is edited for the new narrative without additional factual achievements.

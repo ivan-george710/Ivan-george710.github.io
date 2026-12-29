@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import Link from 'next/link';
+import { MedragExhibit, Pipeline } from '@/components/exhibits';
 import { projects, type Work } from '@/data/portfolio';
-import { Arrow, SectionTitle, Tags } from '@/components/ui';
+import { Arrow, Tags } from '@/components/ui';
 
 const filters = ['All work', 'AI & security', 'Applications'] as const;
 type ProjectFilter = typeof filters[number];
@@ -19,28 +20,34 @@ export function Engineering({ full = false }: { full?: boolean }) {
   const filtered = projects.filter(project => matchesFilter(project, filter));
 
   return (
-    <section id="engineering" className={`section shell engineering ${full ? 'engineering-full' : ''}`}>
-      <SectionTitle title={<>Engineering<br /><em>from the problem outward.</em></>}>
-        <p>Privacy, intelligent systems, and full-stack applications. Selected development work.</p>
-        <a className="text-link" href="https://github.com/Ivan-george710" target="_blank" rel="noreferrer">Explore GitHub <Arrow /></a>
-      </SectionTitle>
+    <section id="engineering" className="night laboratory"><div className={`section shell engineering ${full ? 'engineering-full' : ''}`}>
+      {full && <h1 className="visually-hidden">Projects by Ivan George</h1>}
+      <div className="work-controls">
       <div className="project-filter" role="group" aria-label="Filter projects">
         {filters.map(label => <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}<span>{String(projects.filter(project => matchesFilter(project, label)).length).padStart(2, '0')}</span></button>)}
       </div>
+        <a className="text-link" href="https://github.com/Ivan-george710">GitHub <Arrow /></a>
+      </div>
       <div className="project-list" aria-live="polite">
         {filtered.map(project => (
-          <Link key={project.slug} href={`/projects/${project.slug}`} className={`project-row project-${project.kind}`} data-transition>
+          <Fragment key={project.slug}><Link href={`/projects/${project.slug}`} className={`project-row project-${project.kind} ${project.slug === 'medrag' ? 'flagship' : ''}`} data-transition>
             <div className="project-main">
-              <h3>{project.title}</h3>
-              <span className="eyebrow">{project.category}</span>
+              <h2>{project.title}</h2>
               <p>{project.summary}</p>
               {full && <Tags items={project.stack} />}
             </div>
             <div className="project-side"><span className="project-status">{project.status}</span><span className="round-arrow"><Arrow /></span></div>
-          </Link>
+          </Link>{project.slug === 'medrag' && <MedragExhibit />}
+          {['cadence-pii-guard', 'promptshield'].includes(project.slug) && (
+            <details className="preview">
+              <summary>Walk through {project.title}</summary>
+              <Pipeline document={project.slug === 'cadence-pii-guard'} />
+            </details>
+          )}
+          </Fragment>
         ))}
       </div>
-      {full && <div className="explorations"><h3>Further explorations</h3><p>Cloud architecture, AWS networking, multilingual AI, RAG and agentic workflows, and hardware/software integration.</p></div>}
-    </section>
+      {full && <div className="explorations"><p>I also explore cloud architecture, AWS networking, multilingual AI and hardware integration.</p></div>}
+    </div></section>
   );
 }

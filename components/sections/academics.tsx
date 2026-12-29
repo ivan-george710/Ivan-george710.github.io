@@ -3,7 +3,7 @@ import { academics } from '@/data/portfolio';
 export function Academics() {
   return (
     <section id="academics" className="section shell academics">
-      <div className="academic-heading"><h2>Academic record.</h2><p>Computer science, studied alongside<br />the practice of making things.</p></div>
+      <h2 className="visually-hidden">Education</h2>
       <div className="academic-record">
         {academics.map(item => (
           <div className="academic-row" key={item.n}>

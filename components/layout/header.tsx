@@ -29,11 +29,11 @@ export function Header() {
 
   return (
     <>
-      <header className="header">
+      <header className="header night">
         <div className="shell header-inner">
           <a className="skip-link" href="#main">Skip to content</a>
           <Link href="/" className="wordmark" aria-label="Ivan George, home">Ivan George<span aria-hidden>.</span></Link>
-          <nav className="desktop-nav" aria-label="Primary navigation"><Link href="/#ventures">Ventures</Link><Link href="/projects">Engineering</Link><Link href="/about">About</Link></nav>
+          <nav className="desktop-nav" aria-label="Primary navigation"><Link href="/projects">Engineering</Link><Link href="/leadership">Ventures &amp; Leadership</Link><Link href="/about">About</Link></nav>
           <div className="header-actions"><ContactCardTrigger href={`mailto:${person.email}`} className="header-contact">Let’s talk <Arrow /></ContactCardTrigger><button ref={trigger} className="menu-toggle" onClick={openMenu} aria-expanded={expanded} aria-controls="site-menu" aria-haspopup="dialog"><span>Menu</span><Menu size={20} aria-hidden /></button></div>
         </div>
       </header>

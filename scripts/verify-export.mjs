@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const origin = 'https://ivan-george710.github.io';
 const routes = ['/', '/about/', '/contact/', '/leadership/', '/projects/',
-  '/projects/pii-privacy-engine/', '/projects/promptshield/', '/projects/orvio/',
+  '/projects/medrag/', '/projects/cadence-pii-guard/', '/projects/pii-privacy-engine/', '/projects/promptshield/', '/projects/orvio/',
   '/projects/ai-interview-assistant/', '/projects/structural-health-monitoring/',
   '/ventures/arc/', '/ventures/carbonctrl/'];
 
@@ -24,8 +24,10 @@ const robots = await readFile('out/robots.txt', 'utf8');
 assert(robots.includes('Allow: /') && robots.includes(`${origin}/sitemap.xml`), 'Production robots');
 const sitemap = await readFile('out/sitemap.xml', 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.deepEqual(locations.sort(), routes.filter(route => !route.includes('structural-health-monitoring')).map(route => origin + route).sort(), 'All selected canonical routes in sitemap');
-assert.deepEqual(await readFile('out/documents/ivan-george-resume.pdf'), await readFile('public/documents/ivan-george-resume.pdf'), 'Resume preserved');
+assert.deepEqual(locations.sort(), routes.filter(route => !route.includes('structural-health-monitoring') && !route.includes('pii-privacy-engine')).map(route => origin + route).sort(), 'All selected canonical routes in sitemap');
+for (const file of ['documents/Ivan_George_Engineering.pdf', 'documents/Ivan_George_Operations.pdf', 'images/work/arc-reveal.mp4', 'images/work/arc-film.webp', 'images/work/arc-film.vtt']) {
+  assert.deepEqual(await readFile('out/' + file), await readFile('public/' + file), file);
+}
 for (const name of ['portrait', 'hackclub', 'candid']) assert.deepEqual(await readFile(`out/images/${name}.webp`), await readFile(`public/images/${name}.webp`), `${name} photograph preserved`);
 assert.deepEqual((await readFile('out/opengraph-image.png')).subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), 'PNG preview');
 assert((await readFile('out/Ivan_George.vcf', 'utf8')).startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\n'), 'Static contact file');

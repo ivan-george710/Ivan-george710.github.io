@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 
 const base = process.argv[2] || 'http://127.0.0.1:3005';
 const routes = [
-  ['/', 'Ivan George'], ['/about', 'Curiosity.'], ['/projects', 'The workbench'],
-  ['/leadership', 'Build the room.'], ['/contact', 'Good things start'],
+  ['/', 'Ivan George'], ['/about', 'Curiosity.'], ['/projects', 'MedRAG'],
+  ['/leadership', 'ARC'], ['/contact', 'Good things start'],
   ['/ventures/arc', 'ARC'], ['/ventures/carbonctrl', 'CarbonCTRL'],
+  ['/projects/medrag', 'MedRAG'], ['/projects/cadence-pii-guard', 'Cadence PII Guard'],
   ['/projects/pii-privacy-engine', 'PII Privacy Engine'],
   ['/projects/promptshield', 'PromptShield'], ['/projects/orvio', 'Orvio'],
   ['/projects/ai-interview-assistant', 'AI Interview Assistant'],
@@ -33,15 +33,16 @@ for (const [route, expected] of routes) {
   pages.set(route, html);
   results.push({ route, status: response.status, bytes: Buffer.byteLength(html), h1: 1 });
 }
-const selection = ['pii-privacy-engine', 'promptshield', 'orvio', 'ai-interview-assistant'];
+const selection = ['medrag', 'cadence-pii-guard', 'promptshield', 'orvio', 'ai-interview-assistant'];
 for (const route of ['/', '/projects']) {
   const rows = [...pages.get(route).matchAll(/<a\b[^>]*>/g)]
     .map(match => match[0])
     .filter(tag => /class="[^"]*\bproject-row\b/.test(tag));
   assert.deepEqual(rows.map(tag => tag.match(/href="\/projects\/([^"/]+)\/?"/)?.[1]), selection, `${route} selected work order`);
-  const filterLabels = [...pages.get(route).matchAll(/<button\b[^>]*aria-pressed="(?:true|false)"[^>]*>([\s\S]*?)<\/button>/g)]
+  const filterGroup = pages.get(route).split('aria-label="Filter projects"')[1].split('</div>')[0];
+  const filterLabels = [...filterGroup.matchAll(/<button\b[^>]*aria-pressed="(?:true|false)"[^>]*>([\s\S]*?)<\/button>/g)]
     .map(match => match[1].replace(/<[^>]+>/g, '').replaceAll('&amp;', '&'));
-  assert.deepEqual(filterLabels, ['All work04', 'AI & security03', 'Applications01'], `${route} filter counts`);
+  assert.deepEqual(filterLabels, ['All work05', 'AI & security04', 'Applications01'], `${route} filter counts`);
   for (const row of rows) assert(row.includes('data-transition'), `${route} project transition hook`);
   const index = pages.get(route).split('class="project-list"')[1]?.split('</section>')[0];
   assert(index && !index.includes('structural-health-monitoring'), `${route} archived work excluded`);
@@ -52,6 +53,11 @@ for (const [index, slug] of selection.entries()) {
   assert(new RegExp(`href="/projects/${next}/?"`).test(nextPanel || ''), `${slug} next selected project`);
 }
 assert(!pages.get('/projects/pii-privacy-engine').includes('class="shell architecture-section"'), 'Do not invent an Optiv implementation diagram');
+for (const route of ['/', '/leadership', '/ventures/arc']) {
+  const html = pages.get(route);
+  assert(html.includes('arc-reveal.mp4') && html.includes('arc-film.webp'), route);
+  assert(html.includes('arc-film.vtt') && html.includes('preload="none"'), route);
+}
 const allLinks = new Set();
 for (const [route, html] of pages) {
   for (const match of html.matchAll(/href="([^"<>]+)"/g)) {
@@ -87,9 +93,10 @@ const vcard = await fetch(new URL('/Ivan_George.vcf', base));
 assert.equal(vcard.status, 200, 'Contact file');
 assert((await vcard.text()).startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\n'), 'vCard 3.0 download');
 assert(pages.get('/').includes('download="Ivan_George.vcf"'), 'Contact download filename');
-const resume = Buffer.from(await (await fetch(new URL('/documents/ivan-george-resume.pdf', base))).arrayBuffer());
-const original = await readFile(new URL('../public/documents/ivan-george-resume.pdf', import.meta.url));
-assert.equal(createHash('sha256').update(resume).digest('hex'), createHash('sha256').update(original).digest('hex'), 'Resume download integrity');
+for (const filename of ['Ivan_George_Engineering.pdf', 'Ivan_George_Operations.pdf']) {
+  const downloaded = Buffer.from(await (await fetch(new URL('/documents/' + filename, base))).arrayBuffer());
+  assert.deepEqual(downloaded, await readFile('public/documents/' + filename), filename);
+}
 assert.equal((await fetch(new URL('/projects/does-not-exist', base))).status, 404, 'Unknown project');
 assert.equal((await fetch(new URL('/does-not-exist', base))).status, 404, 'Unknown page');
 const report = { checkedAt: new Date().toISOString(), base, pages: results, internalLinks: allLinks.size, assets: 'passed', staticImageDelivery: 'passed', vcard: 'passed', resumeIntegrity: 'passed', notFoundRoutes: 'passed', browserVisualQA: 'See V2_VISUAL_REVIEW.md and DEPLOYMENT.md for browser test scope; this script performs HTTP checks only.' };

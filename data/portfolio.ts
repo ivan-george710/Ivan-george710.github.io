@@ -5,22 +5,22 @@ export const person = {
   phone: '+917907129175', phoneDisplay: '+91 7907129175',
   github: 'https://github.com/Ivan-george710',
   linkedin: 'https://www.linkedin.com/in/ivan-george-90455028a/',
-  resume: '/documents/ivan-george-resume.pdf',
-  statement: 'I build what I believe should exist.',
+  resume: '/documents/Ivan_George_Engineering.pdf', operationsResume: '/documents/Ivan_George_Operations.pdf',
+  statement: 'I build systems. I build ventures.',
   intro: 'Software, startups, and communities — built from the ground up.',
 };
 
 export const navigation = [
-  { label: 'Home', href: '/' }, { label: 'About', href: '/about' },
-  { label: 'Ventures', href: '/#ventures' }, { label: 'Engineering', href: '/projects' },
-  { label: 'Leadership', href: '/leadership' }, { label: 'Academics', href: '/#academics' },
+  { label: 'Home', href: '/' }, { label: 'Engineering', href: '/projects' },
+  { label: 'Ventures & Leadership', href: '/leadership' }, { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
 
 export const disciplines = [
-  { n: '01', title: 'The founder.', text: 'Finding a problem worth solving. Turning research into a product, building the team around it, and putting the idea in front of the people it is meant to help.' },
-  { n: '02', title: 'The engineer.', text: 'Working through the entire system: the interface, the data, the permissions, and the intelligence behind it. Learning what the problem needs, then building it.' },
-  { n: '03', title: 'The leader.', text: 'Making room for people to do good work. Coordinating events, developing partnerships, and helping a technical community move from plans to execution.' },
+  { n: '01', title: 'Identify the problem', text: 'At CarbonCTRL, customer discovery helped turn a broad question about carbon emissions into a narrower one: where is energy being used, and what can a team change?' },
+  { n: '02', title: 'Engineer the solution', text: 'In Cadence, a detector finding carries its location into review and redaction. The reviewer needs enough context to correct a decision before it reaches an exported file.' },
+  { n: '03', title: 'Lead execution', text: 'At ARC, four founders share responsibility for one application. I coordinate feature priorities and translate needs around training, nutrition and recovery into onboarding requirements.' },
+  { n: '04', title: 'Measure and improve', text: 'MedRAG’s reranker looked better on historical questions. A harder evaluation exposed an admission failure and changed how I interpreted the original improvement.' },
 ];
 
 export type Chapter = { title: string; text: string };
@@ -28,24 +28,24 @@ export type Work = {
   slug: string; title: string; category: string; year: string; status: string;
   role: string; summary: string; headline: string; stack: string[];
   chapters: Chapter[]; architecture: string[]; kind: 'arc' | 'carbon' | 'security' | 'events' | 'interview' | 'structure';
-  website?: string;
+  website?: string; repository?: string; report?: string;
 };
 
 export const ventures: Work[] = [
   {
     slug: 'arc', title: 'ARC', category: 'Fitness technology / AI', year: '2026 — Present',
-    status: 'In development · V-Nest incubation', role: 'Co-Founder', kind: 'arc', website: 'https://arclife.co.in',
+    status: 'In development · V-Nest incubation', role: 'Co-Founder', kind: 'arc', website: 'https://arc-website-sandy.vercel.app',
     headline: 'Built for the long run.',
-    summary: 'A lifelong adaptive fitness partner. Bringing training, nutrition, and recovery into one connected experience that can evolve with the person using it.',
+    summary: 'A fitness application in development that brings training, nutrition and recovery into a shared daily plan.',
     stack: ['Flutter', 'Supabase', 'Personalization', 'AI-assisted experiences'],
     architecture: ['Personalized onboarding', 'Profile & preferences', 'Adaptive training / nutrition / recovery', 'Progress & feedback'],
     chapters: [
-      { title: 'The problem', text: 'Consistency is hard when training, nutrition, and recovery live in disconnected tools. Planning becomes another task, and generic advice rarely reflects the whole person.' },
-      { title: 'The idea', text: 'ARC is being built as a lifelong adaptive fitness partner: a unified view of the fitness journey, with guidance that responds to preferences, progress, and changing needs.' },
-      { title: 'The build', text: 'The product combines a Flutter mobile frontend with Supabase authentication and database workflows. Personalized onboarding and structured profiles provide the context for adaptive workout planning, exercise alternatives, nutrition guidance, and progress tracking.' },
-      { title: 'The venture', text: 'I am one of four co-founders. ARC has been accepted for incubation under V-Nest at VIT Chennai. The product is under active development; it is an early-stage venture, with no commercial launch or subscriber claims.' },
-      { title: 'The decisions', text: 'The product direction starts with structured user context rather than a disconnected set of AI features. Training, nutrition, and recovery need a shared understanding of the user. Recovery and rehabilitation experiences remain a product area in development.' },
-      { title: 'What comes next', text: 'Keep connecting the core experiences, refine the onboarding, and test whether the product helps people make their next training decision with less friction.' },
+      { title: 'Problem', text: 'A training plan loses useful context when meals, recovery and progress live in separate tools. Someone deciding what to do today has to reconcile the advice themselves.' },
+      { title: 'Investigation', text: 'We traced those decisions back to a shared set of inputs: goals, preferences and recent activity. Onboarding became an early product priority because each later feature depends on that context.' },
+      { title: 'Product decisions', text: 'Across four co-founders, I coordinate feature priorities and turn user needs into requirements. A shared profile gives training, nutrition and recovery a common starting point.' },
+      { title: 'Implementation', text: 'We are building the mobile experience in Flutter with Supabase authentication and structured profiles. The product screens show exercise planning, nutrition targets and recovery check-ins.' },
+      { title: 'Results', text: 'V-Nest at VIT Chennai selected ARC for incubation. The application is in active development.' },
+      { title: 'Lessons', text: 'The next useful test is whether the shared context makes a daily training decision easier. Adoption and long-term fitness outcomes remain open questions.' },
     ],
   },
   {
@@ -55,29 +55,50 @@ export const ventures: Work[] = [
     stack: ['ESP32 / IoT', 'Python', 'Energy monitoring', 'Emission analytics', 'ML / RL exploration'],
     architecture: ['Energy consumption', 'ESP32 / monitoring', 'Emission analytics', 'Actionable dashboard'],
     chapters: [
-      { title: 'The problem', text: 'Organizations that do not directly produce industrial emissions still consume energy. Understanding where that consumption becomes avoidable emissions is the first step toward making better decisions.' },
-      { title: 'The idea', text: 'Make carbon intelligence accessible through energy monitoring and actionable sustainability insights. Translate measurements into information a team could use, rather than another number on a dashboard.' },
-      { title: 'The build', text: 'I led product vision and strategy, translated research into requirements, and coordinated development, research, and outreach. The early product direction combined IoT energy monitoring, ESP32 hardware, Python analytics, and dashboards, with machine learning and reinforcement learning explored as technical approaches.' },
-      { title: 'The validation', text: 'Two letters of intent provided evidence of market interest. CarbonCTRL was selected under an MSME startup initiative and participated in IIT Madras FUNDR 1.0. These were opportunities for validation and pitching; the letters were not revenue, and participation was not funding.' },
-      { title: 'The lessons', text: 'Building an early venture means connecting technical choices to a real customer problem. Research, a working product direction, outreach, and evidence of interest all have to reinforce each other. My role ran from 2025 to 2026.' },
+      { title: 'Problem', text: 'An organization can see its total electricity use and still have little guidance on where to act. I wanted to connect energy measurements to decisions about avoidable emissions.' },
+      { title: 'Investigation', text: 'I led customer discovery alongside energy-monitoring research. Outreach gave the development and research teams a practical question to work toward: what would make a reading actionable?' },
+      { title: 'Product decisions', text: 'We designed the product around sensing, analysis and a dashboard. ESP32 hardware would capture energy use, while Python analytics would translate it into emission estimates for review.' },
+      { title: 'Implementation', text: 'As founder and CEO, I translated research into product requirements and coordinated development, research and outreach. Machine learning and reinforcement learning remained exploratory approaches.' },
+      { title: 'Results', text: 'CarbonCTRL secured two letters of intent as evidence of prospective customer interest. The venture was selected for an MSME startup initiative and participated in IIT Madras FUNDR 1.0.' },
+      { title: 'Lessons', text: 'The letters helped validate interest in the product direction. Paid demand and measured emission reductions would require separate evidence.' },
     ],
   },
 ];
 
 export const projects: Work[] = [
   {
-    slug: 'pii-privacy-engine', title: 'PII Privacy Engine', category: 'Privacy Engineering / AI Security', year: 'Selected engineering',
-    status: 'Development project', role: 'Project development', kind: 'security',
-    headline: 'Privacy in AI-driven workflows.',
-    summary: 'A privacy-focused system developed to identify and handle personally identifiable information (PII), with an emphasis on protecting sensitive data in AI-driven workflows.',
-    stack: ['PII', 'Privacy engineering', 'AI security'],
-    architecture: [],
+    slug: 'medrag', title: 'MedRAG', category: 'Healthcare policy retrieval', year: '2026',
+    status: 'Research prototype', role: 'System design & implementation', kind: 'security',
+    repository: person.github + '/MedRAG', report: person.github + '/MedRAG/blob/HEAD/OPTIMIZATION_REPORT.md',
+    headline: "An answer needs evidence.", summary: "A hospital policy assistant built around a question of trust. Which documents should enter the index, and when is there enough evidence to answer?",
+    stack: ["Python", "ChromaDB", "BM25", "Cross-encoder"],
+    architecture: ["Quarantine & fingerprint", "Review & approve", "Retrieve approved passages", "Validate citations"],
     chapters: [
-      { title: 'The problem', text: 'Personally identifiable information is sensitive context. Protecting that information matters when data is used in AI-driven workflows.' },
-      { title: 'The project', text: 'Optiv’s PII Privacy Engine is a privacy-focused system developed to identify and handle personally identifiable information, with an emphasis on protecting sensitive data in AI-driven workflows.' },
-      { title: 'Project scope', text: 'This case study describes the project’s privacy focus. Specific implementation details, technology choices, performance measurements, and Optiv deployment status have not been verified, so they are not presented as claims.' },
+      { title: "Problem", text: "An assistant can quote an outdated or unapproved policy with confidence. I built MedRAG around fictional hospital policies so I could examine where that confidence breaks down." },
+      { title: "Investigation", text: "I compared embedding search with BM25 keyword retrieval, rank fusion and cross-encoder reranking. I measured whether the correct section appeared in the first three results, including cases where several sections were needed." },
+      { title: "Engineering decisions", text: "Dense retrieval stays on by default. Combining dense and lexical results, then scoring query–passage pairs, helped historical queries but added latency. On the harder challenge set all four approaches reached the same 78.6% Hit@3." },
+      { title: "Implementation", text: "Incoming documents enter quarantine with a SHA-256 fingerprint. A reviewer approves material for indexing. Injection screening and privacy inspection gate requests, and citation checks tie answers back to admitted passages." },
+      { title: "Results", text: "Historical Hit@3 rose from 92.9% with dense retrieval to 97.6% with experimental hybrid retrieval and reranking. On the historical privacy regression set, exact-span F1 rose from 0.909 to 0.929. The final release report records 79 passing automated tests." },
+      { title: "Lessons", text: "A screening false positive kept a legitimate policy out of the index. Retrieval tuning could never recover that passage. This prototype evaluates administrative questions on fictional material. Clinical use remains unvalidated." },
     ],
   },
+  {
+    slug: 'cadence-pii-guard', title: 'Cadence PII Guard', category: 'Document privacy engineering', year: '2026',
+    status: 'Local review workflow', role: 'System design & implementation', kind: 'security',
+    repository: person.github + '/cadence-pii-guard', report: person.github + '/cadence-pii-guard/blob/HEAD/DEVELOPMENT_REPORT.md',
+    headline: "Review the document. Verify the export.", summary: "A review workbench for sensitive text and faces in PDF, Word and PowerPoint files. Each decision follows the finding into the exported artifact.",
+    stack: ["FastAPI", "Presidio", "OCR", "React"],
+    architecture: ["Classify & extract", "Detect & validate", "Reviewer correction", "Export & verify"],
+    chapters: [
+      { title: "Problem", text: "Personal data can survive in a scanned page, an embedded image or an Office document even when the visible text looks clean." },
+      { title: "Investigation", text: "Native text and OCR return different evidence. I needed to retain the location of each finding so a reviewer could distinguish an actual identifier from an innocent number." },
+      { title: "Engineering decisions", text: "Language-based detection proposes candidates. Deterministic checks narrow the list. Uncertain detections stay available for human review with their surrounding context." },
+      { title: "Implementation", text: "The pipeline classifies each document and routes native or OCR extraction into mapped findings. Reviewers correct decisions without rerunning detection. Redaction writes a new artifact, then verification inspects the serialized output and records the decisions in an audit trail." },
+      { title: "Results", text: "The cadence-pii-guard presentation acceptance report of 28 November 2026 records 302 passing Python regression tests and 42 passing React tests. The earlier Windows stabilization run recorded 302 and 40 respectively." },
+      { title: "Lessons", text: "A review decision and proof of removal are different pieces of evidence. An export can be downloaded with warnings while downstream AI submission stays blocked when coverage is unverified." },
+    ],
+  },
+
   {
     slug: 'promptshield', title: 'PromptShield', category: 'AI security / Developer infrastructure', year: 'Selected engineering',
     status: 'Development project', role: 'Engineering & system implementation', kind: 'security',
@@ -85,14 +106,16 @@ export const projects: Work[] = [
     stack: ['Python', 'Ollama', 'LLMs', 'Policy engine', 'SDK integration'],
     architecture: ['Application / SDK', 'Policy & sensitive-data scanning', 'Local LLM risk assessment', 'LLM boundary / monitoring'],
     chapters: [
-      { title: 'The problem', text: 'Prompts can carry personal information, credentials, and other sensitive data across an AI system boundary. A privacy checkpoint needs to inspect that input before it is forwarded.' },
-      { title: 'The build', text: 'The gateway brings together a policy engine, PII and secret scanning, regex and entropy heuristics, SDK integration, and a monitoring dashboard. A local LLM supports behavioral risk assessment.' },
-      { title: 'Engineering approach', text: 'Pattern matching and entropy heuristics address different signals. Local model assessment adds context to that pipeline. These techniques support inspection and policy decisions; they do not establish a guarantee that every sensitive input will be detected.' },
-      { title: 'Project status', text: 'A development project described from the supplied project brief. No public deployment, independent security audit, certification, or repository has been verified.' },
+      { title: 'Problem', text: 'A developer can paste credentials or personal information into an otherwise ordinary prompt. Once an external model receives it, the disclosure has already happened.' },
+      { title: 'Investigation', text: 'Explicit identifiers and opaque secrets look different. A pattern can recognize a familiar format while a high-entropy string may need context.' },
+      { title: 'Engineering decisions', text: 'Inspect at the application boundary. Local assessment keeps the inspection step on the same side of the boundary as the original prompt.' },
+      { title: 'Implementation', text: 'The SDK feeds prompts through regex and entropy checks, a local Ollama model and policy enforcement before any external model call.' },
+      { title: 'Results', text: 'The implemented gateway gives applications a pre-prompt data loss prevention checkpoint. Detection accuracy and latency remain unbenchmarked in the supplied evidence.' },
+      { title: 'Lessons', text: 'A suspicious string is a signal. Policy has to decide what happens next, and that decision needs to be visible to the developer.' },
     ],
   },
   {
-    slug: 'orvio', title: 'Orvio', category: 'Full-stack / Event technology', year: 'Selected engineering', status: 'Development project',
+    slug: 'orvio', repository: person.github + '/Orvio', title: 'Orvio', category: 'Full-stack / Event technology', year: 'Selected engineering', status: 'Development project',
     role: 'Full-stack development', kind: 'events', headline: 'From an event idea to a registered seat.',
     summary: 'An event management application connecting creation, approvals, discovery, and registration with role-based administration.',
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'RLS'],
@@ -101,11 +124,11 @@ export const projects: Work[] = [
       { title: 'The problem', text: 'Event management spans multiple roles and decisions. Creating an event, approving it, publishing it for discovery, and registering participants need a coherent workflow and clear permissions.' },
       { title: 'My contribution', text: 'I worked across database design, frontend implementation, permissions, and workflow logic. The application supports event creation, approval workflows, registration, discovery, authentication, and role-based administration.' },
       { title: 'Engineering approach', text: 'Next.js and React support the interface, while Supabase and PostgreSQL provide authentication and persistence. Row Level Security forms part of the permissions model. Authorization needs to follow the data and workflow, as well as the visible interface.' },
-      { title: 'Project status', text: 'Presented as an engineering development project. Public deployment, usage metrics, and repository links have not been verified.' },
+      { title: 'Project status', text: 'The repository documents the workflow and permissions. Adoption and event attendance remain unmeasured.' },
     ],
   },
   {
-    slug: 'ai-interview-assistant', title: 'AI Interview Assistant', category: 'Applied AI / EdTech', year: 'Selected engineering', status: 'Development project',
+    slug: 'ai-interview-assistant', repository: person.github + '/AI-Interview-Assistant', title: 'AI Interview Assistant', category: 'Applied AI / EdTech', year: 'Selected engineering', status: 'Development project',
     role: 'Application development', kind: 'interview', headline: 'Practice. Reflect. Try again.',
     summary: 'A coding interview preparation platform combining practice, code execution, AI feedback, resume support, and analytics.',
     stack: ['Next.js', 'FastAPI', 'Python', 'Supabase', 'Gemini API'],
@@ -121,6 +144,20 @@ export const projects: Work[] = [
 
 // Retain past case studies at their existing URLs without featuring them in the index.
 export const archivedProjects: Work[] = [
+  {
+    slug: 'pii-privacy-engine', title: 'PII Privacy Engine', category: 'Privacy Engineering / AI Security', year: 'Selected engineering',
+    status: 'Development project', role: 'Project development', kind: 'security',
+    headline: 'Privacy in AI-driven workflows.',
+    summary: 'A privacy-focused system developed to identify and handle personally identifiable information (PII), with an emphasis on protecting sensitive data in AI-driven workflows.',
+    stack: ['PII', 'Privacy engineering', 'AI security'],
+    architecture: [],
+    chapters: [
+      { title: 'The problem', text: 'Personally identifiable information is sensitive context. Protecting that information matters when data is used in AI-driven workflows.' },
+      { title: 'The project', text: 'Optiv’s PII Privacy Engine is a privacy-focused system developed to identify and handle personally identifiable information, with an emphasis on protecting sensitive data in AI-driven workflows.' },
+      { title: 'Project scope', text: 'This case study describes the project’s privacy focus. Implementation details and deployment status remain unverified.' },
+    ],
+  },
+
   {
     slug: 'structural-health-monitoring', title: 'Structural Health Monitoring', category: 'IoT / Applied AI', year: 'Research direction', status: 'Proposed architecture',
     role: 'Architecture exploration', kind: 'structure', headline: 'Listen to a structure before it fails.',
@@ -140,7 +177,7 @@ export const allProjects: Work[] = [...projects, ...archivedProjects];
 
 export const experience = [
   { date: '2026 — Present', title: 'Co-Founder', org: 'ARC', type: 'Venture', text: 'Building an adaptive fitness and wellness platform with a team of four co-founders. Accepted for incubation under V-Nest at VIT Chennai.' },
-  { date: '2026 · 2 months', title: 'AI Intern', org: 'GNX', type: 'Professional experience', text: 'Worked on RAG pipelines, agentic AI workflows, LLM orchestration, and AI-driven automation systems.' },
+  { date: '2026 · 2 months', title: 'AI Intern', org: 'GNX', type: 'Professional experience', text: 'Worked with retrieval-augmented generation, agentic workflows and LLM orchestration for automation. MedRAG explores a related question in my own work: how to verify what reaches the model.' },
   { date: '2026 — Present', title: 'Board Member', org: 'HackClub VIT Chennai', type: 'Community leadership', text: 'Organizational strategy, event execution, sponsorship outreach, partnership coordination, and member development. Involved with the club since 2025.' },
   { date: '2025 — 2026', title: 'Founder & CEO', org: 'CarbonCTRL', type: 'Venture', text: 'Led product strategy and cross-functional development, research, and outreach for an early carbon intelligence product.' },
   { date: '2024 — Present', title: 'B.Tech · Computer Science & Engineering', org: 'VIT Chennai', type: 'Education', text: 'A 9.30 CGPA alongside engineering projects, venture building, and technical community responsibilities.' },

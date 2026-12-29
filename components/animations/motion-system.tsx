@@ -13,10 +13,17 @@ export function MotionSystem() {
   useEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const hero = document.querySelectorAll('[data-hero-enter]');
+      const hero = document.querySelectorAll('[data-hero-enter]:not(h1)');
+      const portrait = document.querySelector('.hero-portrait');
+      if (portrait && window.matchMedia('(min-width: 900px)').matches) {
+        gsap.to(portrait, {
+          y: -30, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        });
+      }
       if (hero.length) {
-        gsap.fromTo(hero, { y: 22, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.75, stagger: 0.075,
+        gsap.fromTo(hero, { y: 14 }, {
+          y: 0, duration: 0.75, stagger: 0.075,
           ease: 'power3.out', clearProps: 'transform,opacity',
         });
       }

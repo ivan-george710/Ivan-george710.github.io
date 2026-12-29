@@ -170,7 +170,7 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
       <div ref={shell} className="business-card-shell">
         <div ref={glass} className="business-card-glass">
           <div className="contact-card-reflection" aria-hidden="true" />
-          <div className="contact-card-top"><span className="eyebrow">A CONVERSATION STARTS HERE.</span><button ref={closeButton} type="button" className="contact-card-close" aria-label="Close business card" onClick={close}><X size={19} strokeWidth={1.4} aria-hidden="true" /></button></div>
+          <div className="contact-card-top"><button ref={closeButton} type="button" className="contact-card-close" aria-label="Close business card" onClick={close}><X size={19} strokeWidth={1.4} aria-hidden="true" /></button></div>
           <div className="contact-card-identity"><h2 id="contact-card-name" data-card-reveal>{person.name}</h2><p id="contact-card-role" data-card-reveal>{person.title}</p></div>
           <div className="contact-card-rows">
             {rows.map(row => <div className="contact-card-row" key={row.key} data-card-reveal>
