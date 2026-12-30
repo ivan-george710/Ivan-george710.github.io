@@ -1,6 +1,6 @@
 import { ArcFeature } from '@/components/sections/ventures';
 import Link from 'next/link';
-import { MedragExhibit, Pipeline } from '@/components/exhibits';
+import { MedragExhibit, Pipeline, RetrievalResults } from '@/components/exhibits';
 import type { Work } from '@/data/portfolio';
 import { Action, Arrow, Tags } from '@/components/ui';
 import { Contact } from '@/components/sections/contact';
@@ -8,7 +8,7 @@ export function WorkDetail({ work, next, venture = false }: { work: Work; next: 
   const indexHref = venture ? '/#ventures' : '/projects';
   return (
     <>
-      <article className={`case-study case-${work.kind}`}>
+      <article className={`case-study case-${work.kind} article-${work.slug}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: work.title, description: work.summary, author: { '@type': 'Person', name: 'Ivan George' }, sameAs: work.repository || work.website }).replace(/</g, '\\u003c') }} />
         {work.kind === 'arc' ? <ArcFeature detail /> : (
           <div className="case-cover night">
@@ -25,7 +25,9 @@ export function WorkDetail({ work, next, venture = false }: { work: Work; next: 
             </div>
           </div>
         )}
-        {work.slug === 'medrag' && <div className="laboratory night"><div className="shell"><MedragExhibit /></div></div>}
+        {work.slug === 'medrag' && <div className="laboratory night"><div className="shell"><MedragExhibit /><RetrievalResults /></div></div>}
+        {work.slug === 'cadence-pii-guard' && <div className="shell document-spread"><Pipeline document /></div>}
+        {work.slug === 'promptshield' && <div className="gateway-spread"><div className="shell"><Pipeline document={false} /></div></div>}
         <div className="shell case-body">
           <aside>
             <nav aria-label="Case study chapters">{work.chapters.map((chapter, i) => <a key={chapter.title} href={`#chapter-${i}`}>{chapter.title}</a>)}</nav>
@@ -33,8 +35,6 @@ export function WorkDetail({ work, next, venture = false }: { work: Work; next: 
           </aside>
           <div className="case-chapters">
             {work.kind !== 'arc' && <p className="case-summary">{work.summary}</p>}
-            {work.slug === 'cadence-pii-guard' && <Pipeline document />}
-            {work.slug === 'promptshield' && <Pipeline document={false} />}
             {work.kind === 'carbon' && <div className="loi"><b>2</b> Letters of intent</div>}
             {work.chapters.map((chapter, i) => <section id={`chapter-${i}`} key={chapter.title}><h2>{chapter.title}</h2><p>{chapter.text}</p></section>)}
           </div>

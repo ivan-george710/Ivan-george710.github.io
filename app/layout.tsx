@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
@@ -7,6 +8,8 @@ import { ContactCardProvider } from '@/components/contact/contact-card-provider'
 import './globals.css';
 import './contact-card.css';
 import './midnight.css';
+import './folio.css';
+import './motion.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:3005';
 export const metadata: Metadata = {
@@ -22,8 +25,6 @@ export const viewport: Viewport = { themeColor: '#010218', colorScheme: 'light' 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en" data-type="service"><head>
-    <link rel="preload" href="/images/silk-960.webp" as="image" media="(max-width: 700px)" fetchPriority="high" />
-    <link rel="preload" href="/images/silk-1920.webp" as="image" media="(width > 700px)" fetchPriority="high" />
     {['instrument-serif', 'instrument-serif-italic', 'dm-sans'].map(font => <link key={font} rel="preload" href={`/fonts/${font}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
-  </head><body id="top"><ContactCardProvider><Header /><main id="main" tabIndex={-1}>{children}</main><Footer /><MotionSystem /></ContactCardProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.name, description: 'Founder, software engineer, and Computer Science undergraduate at VIT Chennai.', email: person.email, sameAs: [person.github, person.linkedin], alumniOf: { '@type': 'EducationalOrganization', name: 'Sharjah Indian School' }, ...(process.env.NEXT_PUBLIC_SITE_URL ? { url: process.env.NEXT_PUBLIC_SITE_URL } : {}) }).replace(/</g, '\\u003c') }} /></body></html>;
+  </head><body id="top"><ContactCardProvider><Header /><ViewTransition name="portfolio-page" update="page" default="none"><main id="main" tabIndex={-1}>{children}</main></ViewTransition><Footer /><MotionSystem /></ContactCardProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: person.name, description: 'Founder, software engineer, and Computer Science undergraduate at VIT Chennai.', email: person.email, sameAs: [person.github, person.linkedin], alumniOf: { '@type': 'EducationalOrganization', name: 'Sharjah Indian School' }, ...(process.env.NEXT_PUBLIC_SITE_URL ? { url: process.env.NEXT_PUBLIC_SITE_URL } : {}) }).replace(/</g, '\\u003c') }} /></body></html>;
 }

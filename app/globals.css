@@ -62,7 +62,7 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; cursor: pointer; }
 button, a { touch-action: manipulation; }
 button { border: 0; }
-button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 img { display: block; max-width: 100%; height: auto; }
 svg { flex-shrink: 0; }
@@ -75,7 +75,7 @@ svg { flex-shrink: 0; }
 .action-primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 .text-link { border-bottom: 1px solid currentColor; }
 .action svg, .text-link svg { transition: transform 200ms var(--ease-out); }
-.action:active, button:active { transform: scale(.98); }
+
 .tags { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
 .tags span { padding-bottom: 3px; border-bottom: 1px solid var(--line); }
 
@@ -146,9 +146,6 @@ svg { flex-shrink: 0; }
 .event-photo img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
 .leadership-account > p { margin-bottom: 24px; }
 .leadership-account .action { margin-top: 24px; }
-.progression { display: flex; flex-direction: column; font-size: 13px; }
-.progression > * { padding-block: 10px; border-top: 1px solid #09193230; }
-.progression strong { color: var(--accent); font-weight: 500; }
 .leadership-responsibilities { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
 .leadership-responsibilities ul { margin: 0; padding-left: 20px; }
 
@@ -239,9 +236,9 @@ details[open] .details-sign::after { transform: rotate(0); }
 
 @media (hover: hover) and (pointer: fine) {
   a:hover { color: var(--accent); }
-  .action:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+  .action:hover { background: var(--ink); color: var(--paper); }
   .action:hover svg, .text-link:hover svg, .venture-title a:hover > svg { transform: translate(2px, -2px); }
-  .desktop-nav a:hover, .header-contact:hover, .contact-socials a:hover { text-decoration: underline; }
+  .header-contact:hover { border-color: currentColor; }
   .project-row:hover { background: var(--surface); }
   .project-row:hover .round-arrow { transform: translate(3px, -3px); }
   .round-arrow, .venture-title a > svg { transition: transform 200ms var(--ease-out); }
@@ -352,4 +349,3 @@ details[open] .details-sign::after { transform: rotate(0); }
 .work-figure { margin: 0 0 48px; }
 .work-figure figcaption { margin-top: 12px; }
 .architecture-section .work-figure { max-width: 900px; margin: 30px auto 0; }
-.arc-screens { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3%; padding: 4%; background: var(--surface); }

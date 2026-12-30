@@ -38,7 +38,8 @@ for (const route of ['/', '/projects']) {
   const rows = [...pages.get(route).matchAll(/<a\b[^>]*>/g)]
     .map(match => match[0])
     .filter(tag => /class="[^"]*\bproject-row\b/.test(tag));
-  assert.deepEqual(rows.map(tag => tag.match(/href="\/projects\/([^"/]+)\/?"/)?.[1]), selection, `${route} selected work order`);
+  assert.deepEqual(rows.map(tag => tag.match(/href="\/projects\/([^"/]+)\/?"/)?.[1]), route === '/' ? selection.slice(0, 3) : selection, `${route} selected work order`);
+  if (route === '/') continue;
   const filterGroup = pages.get(route).split('aria-label="Filter projects"')[1].split('</div>')[0];
   const filterLabels = [...filterGroup.matchAll(/<button\b[^>]*aria-pressed="(?:true|false)"[^>]*>([\s\S]*?)<\/button>/g)]
     .map(match => match[1].replace(/<[^>]+>/g, '').replaceAll('&amp;', '&'));

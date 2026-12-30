@@ -71,8 +71,8 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
       sequence.current = gsap.timeline()
         .fromTo(dimmer.current, { opacity: 0 }, { opacity: 1, duration: .2 }, 0)
         .fromTo(glow.current, { opacity: 0, scale: .75 }, { opacity: 1, scale: 1, duration: .26, ease: 'power3.out' }, 0)
-        .fromTo(shell.current, { y: 48, scale: .94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .26, ease: 'expo.out' }, .04)
-        .fromTo(reveals, { y: 17, opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0)', stagger: .025, duration: .22, ease: 'power3.out' }, .16)
+        .fromTo(shell.current, { y: 16, scale: .98, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .28, ease: 'power3.out' }, 0)
+        .fromTo(reveals, { y: 6, opacity: 0 }, { y: 0, opacity: 1, stagger: .016, duration: .18, ease: 'power3.out' }, .035)
         .fromTo('.contact-card-reflection', { xPercent: -150, opacity: 0 }, { xPercent: 180, opacity: .4, duration: .2, ease: 'power2.inOut' }, .14);
     });
   }, []);
@@ -84,9 +84,9 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.current.close(); return; }
     context.current?.add(() => {
       sequence.current = gsap.timeline({ onComplete: () => dialog.current?.close() })
-        .to('[data-card-reveal]', { opacity: 0, y: -7, stagger: .012, duration: .18 }, 0)
-        .to(shell.current, { y: 26, scale: .97, opacity: 0, duration: .18, ease: 'power3.inOut' }, .03)
-        .to([dimmer.current, glow.current], { opacity: 0, duration: .28 }, .08);
+        .to('[data-card-reveal]', { opacity: 0, y: -3, duration: .12 }, 0)
+        .to(shell.current, { y: 10, scale: .99, opacity: 0, duration: .18, ease: 'power2.out' }, 0)
+        .to([dimmer.current, glow.current], { opacity: 0, duration: .18 }, 0);
     });
   }, []);
 
@@ -138,7 +138,7 @@ export function ContactCardProvider({ children }: { children: ReactNode }) {
     setNotice('Contact file ready. Open the downloaded file in a compatible contacts app.');
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       context.current?.add(() => {
-        gsap.fromTo('.contact-download-icon', { y: -3 }, { y: 3, duration: .18, repeat: 1, yoyo: true, ease: 'power2.inOut' });
+        gsap.fromTo('.contact-download-icon', { y: -3 }, { y: 0, duration: .2, ease: 'power2.out', overwrite: true });
       });
     }
   };

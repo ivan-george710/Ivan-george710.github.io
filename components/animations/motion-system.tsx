@@ -11,26 +11,24 @@ export function MotionSystem() {
   const path = usePathname();
 
   useEffect(() => {
+    const root = document.documentElement;
+    function markOrigin(event: MouseEvent) {
+      if (!(event.target instanceof Element) || !event.target.closest('a[href]')) return;
+      root.toggleAttribute('data-from-scroll', window.scrollY > 0);
+    }
+    document.addEventListener('click', markOrigin, true);
+    return () => {
+      document.removeEventListener('click', markOrigin, true);
+      root.removeAttribute('data-from-scroll');
+    };
+  }, []);
+
+  useEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const hero = document.querySelectorAll('[data-hero-enter]:not(h1)');
-      const portrait = document.querySelector('.hero-portrait');
-      if (portrait && window.matchMedia('(min-width: 900px)').matches) {
-        gsap.to(portrait, {
-          y: -30, ease: 'none',
-          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-        });
-      }
-      if (hero.length) {
-        gsap.fromTo(hero, { y: 14 }, {
-          y: 0, duration: 0.75, stagger: 0.075,
-          ease: 'power3.out', clearProps: 'transform,opacity',
-        });
-      }
-
       document.querySelectorAll('[data-photo-develop]').forEach(photo => {
-        gsap.fromTo(photo, { clipPath: 'inset(0 0 12% 0)' }, {
-          clipPath: 'inset(0)', duration: 1.05, ease: 'power3.out',
+        gsap.fromTo(photo, { clipPath: 'inset(0 0 7% 0)' }, {
+          clipPath: 'inset(0)', duration: 0.56, ease: 'power3.out',
           immediateRender: false, clearProps: 'clipPath',
           scrollTrigger: { trigger: photo, start: 'top 85%', once: true },
         });

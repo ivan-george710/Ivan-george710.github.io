@@ -1,0 +1,195 @@
+/* Native controls keep their own hit areas. Scale is independent of hover translation. */
+:root {
+  --press: 90ms;
+  --feedback: 180ms;
+  --panel: 280ms;
+  --page: 380ms;
+  --settle: cubic-bezier(.22, 1, .36, 1);
+  --release: cubic-bezier(.2, 1.35, .35, 1);
+}
+:where(button, a, summary) {
+  transition: color var(--feedback) ease, background-color var(--feedback) ease,
+    border-color var(--feedback) ease, outline-offset var(--press) var(--settle);
+}
+:where(button, a, summary):focus-visible { outline-offset: 4px; }
+button, .action, .header-contact {
+  transition: scale var(--feedback) var(--release), translate var(--feedback) var(--settle), color var(--feedback) ease,
+    background-color var(--feedback) ease, border-color var(--feedback) ease,
+    outline-offset var(--press) var(--settle);
+}
+button:active, .action:active, .header-contact:active {
+  scale: .975;
+  transition-duration: var(--press);
+  transition-timing-function: var(--settle);
+}
+.desktop-nav a[aria-current]::after { transform: scaleX(1); }
+.menu-links a[aria-current] { color: var(--light); }
+
+.menu-dialog::backdrop { background: #010218b3; }
+.menu-dialog, .image-viewer {
+  opacity: 0;
+  transition: opacity var(--feedback) var(--settle), display var(--feedback) allow-discrete,
+    overlay var(--feedback) allow-discrete;
+}
+.menu-dialog[open], .image-viewer[open] {
+  opacity: 1;
+  transition-duration: var(--panel);
+}
+.menu-dialog::backdrop, .image-viewer::backdrop {
+  opacity: 0;
+  transition: opacity var(--feedback) ease, display var(--feedback) allow-discrete,
+    overlay var(--feedback) allow-discrete;
+}
+dialog[open]::backdrop { opacity: 1; }
+.menu-links a {
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: opacity var(--feedback) var(--settle), transform var(--panel) var(--settle), color var(--feedback);
+}
+.menu-dialog[open] .menu-links a {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--delay, 0ms);
+}
+.menu-links a:nth-child(2) { --delay: 20ms; }
+.menu-links a:nth-child(3) { --delay: 40ms; }
+.menu-links a:nth-child(4) { --delay: 60ms; }
+.menu-links a:nth-child(5) { --delay: 80ms; }
+body:has(.image-viewer[open]) { overflow: hidden; }
+.image-viewer {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  max-width: 95vw;
+  max-height: 95dvh;
+  background: transparent;
+  color: white;
+  transform: scale(.985);
+  transition: opacity var(--feedback) var(--settle), transform var(--feedback) var(--settle),
+    display var(--feedback) allow-discrete, overlay var(--feedback) allow-discrete;
+}
+.image-viewer[open] { transform: none; }
+.image-viewer::backdrop { background: #010218ed; }
+.image-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 6px auto;
+  color: white;
+}
+.image-viewer a { display: block; cursor: zoom-in; }
+.image-viewer img { width: auto; height: auto; max-height: calc(95dvh - 54px); object-fit: contain; }
+.image-viewer :focus-visible { outline: 2px solid white; outline-offset: -2px; }
+@starting-style {
+  .menu-dialog[open], .image-viewer[open], dialog[open]::backdrop { opacity: 0; }
+  .image-viewer[open] { transform: scale(.985); }
+  .menu-dialog[open] .menu-links a { opacity: 0; transform: translateY(-8px); }
+}
+.screens { overflow: hidden; }
+.screens a {
+  opacity: 1;
+  transition: opacity var(--panel) var(--settle), visibility 0s;
+}
+.screens a[aria-hidden=true] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, var(--panel);
+}
+.screens a:focus-visible { outline-offset: -4px; }
+.stage-copy { position: relative; }
+.stage-copy > div {
+  position: relative;
+  transition: opacity var(--feedback) var(--settle), transform var(--panel) var(--settle), visibility 0s;
+}
+.stage-copy > [aria-hidden=true] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, var(--feedback);
+  transform: translateY(5px);
+  pointer-events: none;
+}
+.view-switch button { position: relative; border-color: transparent; }
+.view-switch button[aria-pressed=true] { border-color: transparent; }
+.view-switch button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--feedback) var(--settle);
+}
+.view-switch button[aria-pressed=true]::after { transform: scaleX(1); }
+.arc-screens a, .portrait picture, .event-photo, .podium-photo, .candid-photo, .microphone-photo {
+  display: block;
+  overflow: hidden;
+}
+.arc-film video { transition: outline-color var(--feedback), box-shadow var(--feedback); }
+.arc-film video:focus-visible { outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .arc-film video:hover { box-shadow: 0 0 0 1px var(--rule); }
+  .action:hover { translate: 0 -2px; }
+  .action:active { translate: none; }
+  .view-switch button:hover, .project-filter button:hover { color: var(--ink); }
+  .reading-list a, .further-work a, .contact-socials a, .footer a:last-child,
+  .case-body aside nav a, .hero a, .contact-links a, .arc-links a {
+    background-image: linear-gradient(currentColor,currentColor);
+    background-size: 0 1px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    transition: color var(--feedback), background-size var(--feedback) var(--settle);
+  }
+  .reading-list a:hover, .further-work a:hover, .contact-socials a:hover, .footer a:last-child:hover,
+  .case-body aside nav a:hover, .hero a:hover, .contact-links a:hover, .arc-links a:hover {
+    background-size: 100% 1px;
+    text-decoration: none;
+  }
+  .reading-list svg, .menu-links svg, .contact-links svg, .arc-links svg, .contact-socials svg,
+  .header-contact svg, .contact-card-link svg:last-child, .screens svg, .resume-pair svg {
+    transition: transform var(--feedback) var(--settle);
+  }
+  .reading-list a:hover svg, .menu-links a:hover svg, .contact-links a:hover svg, .arc-links a:hover svg,
+  .contact-socials a:hover svg, .header-contact:hover svg, .contact-card-link:hover svg:last-child,
+  .screens a:hover svg, .resume-pair a:hover svg { transform: translate(2px,-2px); }
+  .reading-list a[href^="#"]:hover svg { transform: translateY(3px); }
+  .project-row:hover h2 { transform: translateX(5px); }
+  .arc-screens img, .portrait img, .event-photo img, .podium-photo img, .candid-photo img,
+  .microphone-photo img, .screens img { transition: transform 540ms var(--settle); }
+  .arc-screens a:hover img, .portrait:hover img, .event-photo:hover img, .podium-photo:hover img,
+  .candid-photo:hover img, .microphone-photo:hover img, .screens a:hover img { transform: scale(1.018); }
+}
+@media (prefers-reduced-motion: no-preference) {
+
+  ::view-transition { background: var(--midnight); }
+
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition-old(root) { opacity: 0; }
+  ::view-transition-group(.page) { animation-name: none; background: var(--midnight); }
+  ::view-transition-old(.page) {
+    animation: leave-page 150ms var(--settle) both;
+  }
+  /* Next resets scroll before capturing the old page on deep links. */
+  html[data-from-scroll]::view-transition-old(.page) { animation: none; opacity: 0; }
+  ::view-transition-new(.page) {
+    animation: enter-page var(--page) var(--settle) both;
+  }
+  html[data-from-scroll]::view-transition-new(.page) { animation-duration: var(--panel); }
+  @keyframes leave-page { to { opacity: 0; transform: translateY(-5px); } }
+  @keyframes enter-page { from { opacity: .82; transform: translateY(8px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-delay: 0s !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+  button:active, .action:active, .header-contact:active { scale: none; }
+  .action:hover { translate: none; }
+  .project-row:hover h2, a:hover svg, .arc-screens a:hover img, .portrait:hover img,
+  .event-photo:hover img, .podium-photo:hover img, .candid-photo:hover img,
+  .microphone-photo:hover img, .screens a:hover img { transform: none; }
+}
